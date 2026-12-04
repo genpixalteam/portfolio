@@ -1,0 +1,73 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { company } from "@/data/company";
+
+export function AboutSection() {
+  return (
+    <section
+      id="about"
+      className="border-b border-border bg-surface-muted/45 py-20 lg:py-28"
+    >
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="lg:col-span-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            About {company.name}
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            {company.aboutHeadline}
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-ink-muted sm:text-lg">
+            {company.aboutSummary}
+          </p>
+
+          <Link
+            href="/about"
+            className="mt-8 inline-flex items-center gap-2 rounded-sm border border-ink/25 bg-surface-elevated px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
+          >
+            About Our Team
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="flex flex-col justify-between border border-border bg-surface-elevated p-6 sm:p-10 lg:col-span-6">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-ink-muted">
+              Engineering Philosophy
+            </p>
+            <div className="mt-6 space-y-5">
+              {company.aboutPhilosophy.map((paragraph, idx) => (
+                <div key={idx} className="flex gap-4">
+                  <span className="font-mono text-xs text-accent">
+                    0{idx + 1}
+                  </span>
+                  <p className="text-sm leading-relaxed text-ink sm:text-base">
+                    {paragraph}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6 text-xs">
+            <div>
+              <p className="font-mono uppercase tracking-wider text-ink-muted">
+                Collaboration
+              </p>
+              <p className="mt-1 font-medium text-ink">
+                Direct engineer-to-client communication
+              </p>
+            </div>
+            <div>
+              <p className="font-mono uppercase tracking-wider text-ink-muted">
+                Commitment
+              </p>
+              <p className="mt-1 font-medium text-ink">
+                Long-term maintainability &amp; support
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.16.*.*", "localhost", "127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
+  transpilePackages: ["three", "@react-three/fiber", "@react-three/drei"],
   turbopack: {
     rules: {
       "*.css": {

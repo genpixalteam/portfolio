@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface: #f5f3ee;
+  --surface-elevated: #fcfbf8;
+  --surface-muted: #ebe8e0;
+  --surface-dark: #101512;
+  --surface-dark-elevated: #181f1b;
+  --ink: #141916;
+  --ink-muted: #57605a;
+  --ink-on-dark: #f4f6f4;
+  --ink-on-dark-muted: #9ca8a0;
+  --border: #dfdcd4;
+  --border-dark: #242e28;
+  --accent: #059669;
+  --accent-hover: #047857;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-on-dark: var(--ink-on-dark);
+  --color-ink-on-dark-muted: var(--ink-on-dark-muted);
+  --color-border: var(--border);
+  --color-border-dark: var(--border-dark);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Editorial architectural hairline grid utility */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 25, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 25, 22, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(244, 246, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 246, 244, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
