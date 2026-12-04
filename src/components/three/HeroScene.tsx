@@ -40,7 +40,7 @@ export function HeroScene({
     };
   }, [textures]);
 
-  const baseScale = tier === "mobile" ? 0.58 : tier === "tablet" ? 0.74 : 0.88;
+  const baseScale = tier === "mobile" ? 0.86 : tier === "tablet" ? 0.84 : 0.84;
 
   useFrame((state, delta) => {
     const root = rootGroupRef.current;
@@ -53,7 +53,7 @@ export function HeroScene({
 
     if (reducedMotion) {
       root.rotation.set(0.06, -0.1, 0);
-      root.position.set(0, 0.12, 0);
+      root.position.set(0, 0.2, 0);
       return;
     }
 
@@ -62,7 +62,7 @@ export function HeroScene({
 
     const targetRotY = -0.1 + pointerX * 0.1 - scroll * 0.25;
     const targetRotX = 0.08 - pointerY * 0.05 + scroll * 0.12;
-    const targetPosY = 0.14 - scroll * 0.35;
+    const targetPosY = 0.2 - scroll * 0.35;
 
     root.rotation.y = THREE.MathUtils.lerp(root.rotation.y, targetRotY, damp);
     root.rotation.x = THREE.MathUtils.lerp(root.rotation.x, targetRotX, damp);
@@ -77,7 +77,7 @@ export function HeroScene({
       <directionalLight position={[-6, 4, -4]} intensity={0.95} color="#f4f3ee" />
       <pointLight position={[0, 3, 5]} intensity={0.6} color="#ffffff" />
 
-      <group ref={rootGroupRef} scale={baseScale} position={[0, 0.14, 0]}>
+      <group ref={rootGroupRef} scale={baseScale} position={[0, 0.2, 0]}>
         {/* Studio Desktop Monitor */}
         <group ref={monitorRef}>
           <StudioMonitor

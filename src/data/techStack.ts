@@ -28,7 +28,7 @@ export const techStack: TechCategory[] = [
     description: "Modern reactive UI frameworks, state management, and validation.",
     items: [
       "Next.js",
-      "React",
+      "React.js",
       "Vue.js",
       "Nuxt.js",
       "TanStack Query",

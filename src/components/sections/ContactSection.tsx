@@ -10,7 +10,6 @@ interface FormErrors {
   workEmail?: string[];
   companyName?: string[];
   serviceRequired?: string[];
-  timeline?: string[];
   projectDescription?: string[];
 }
 
@@ -20,8 +19,6 @@ export function ContactSection() {
     workEmail: "",
     companyName: "",
     serviceRequired: services[0]?.title ?? "",
-    budget: "",
-    timeline: "1–3 Months",
     projectDescription: "",
     websiteTrap: "",
   });
@@ -67,8 +64,6 @@ export function ContactSection() {
         workEmail: "",
         companyName: "",
         serviceRequired: services[0]?.title ?? "",
-        budget: "",
-        timeline: "1–3 Months",
         projectDescription: "",
         websiteTrap: "",
       });
@@ -103,24 +98,31 @@ export function ContactSection() {
               <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                 Business Email {company.contact.isPlaceholder ? "(Placeholder)" : ""}
               </p>
-              <p className="mt-1 font-medium text-ink">{company.contact.email}</p>
+              <a
+                href={`mailto:${company.contact.email}`}
+                className="mt-1 inline-block font-medium text-ink transition-colors hover:text-accent"
+              >
+                {company.contact.email}
+              </a>
             </div>
             <div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                 Contact Number {company.contact.isPlaceholder ? "(Placeholder)" : ""}
               </p>
-              <p className="mt-1 font-medium text-ink">{company.contact.phone}</p>
-            </div>
-            <div className="border border-border bg-surface-elevated p-4 text-xs leading-relaxed text-ink-muted">
-              <div className="flex items-start gap-2.5">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                <p>
-                  <strong className="font-medium text-ink">
-                    Integration Notice:
-                  </strong>{" "}
-                  This inquiry form includes full field validation and API
-                  scaffolding, but no email/CRM backend is connected yet.
-                </p>
+              <div className="mt-1 flex flex-wrap items-center gap-2 font-medium text-ink">
+                {company.contact.phones.map((num, idx) => (
+                  <span key={num} className="inline-flex items-center gap-2">
+                    <a
+                      href={`tel:${num.replace(/\s+/g, "")}`}
+                      className="transition-colors hover:text-accent"
+                    >
+                      {num}
+                    </a>
+                    {idx < company.contact.phones.length - 1 && (
+                      <span aria-hidden="true" className="text-ink-muted">/</span>
+                    )}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -249,54 +251,6 @@ export function ContactSection() {
                       {service.title}
                     </option>
                   ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="budget"
-                  className="block font-mono text-xs uppercase tracking-wider text-ink"
-                >
-                  Project Budget (Optional)
-                </label>
-                <select
-                  id="budget"
-                  name="budget"
-                  value={formState.budget}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, budget: e.target.value }))
-                  }
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
-                >
-                  <option value="">Prefer to discuss</option>
-                  <option value="$5k - $15k">$5,000 – $15,000</option>
-                  <option value="$15k - $35k">$15,000 – $35,000</option>
-                  <option value="$35k+">$35,000+</option>
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="timeline"
-                  className="block font-mono text-xs uppercase tracking-wider text-ink"
-                >
-                  Expected Timeline *
-                </label>
-                <select
-                  id="timeline"
-                  name="timeline"
-                  value={formState.timeline}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, timeline: e.target.value }))
-                  }
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
-                >
-                  <option value="Immediate (< 1 Month)">Immediate (&lt; 1 Month)</option>
-                  <option value="1–3 Months">1–3 Months</option>
-                  <option value="3–6 Months">3–6 Months</option>
-                  <option value="Flexible">Flexible</option>
                 </select>
               </div>
             </div>

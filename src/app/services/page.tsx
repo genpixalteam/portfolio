@@ -7,7 +7,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Website development, custom web applications, software engineering, UI/UX design, e-commerce, and ongoing technical support.",
+    "Website development, custom web applications, software engineering, UI/UX design, e-commerce, SEO services, and ongoing technical support.",
 };
 
 export default function ServicesPage() {

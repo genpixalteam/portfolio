@@ -7,7 +7,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What services do you provide?",
     answer:
-      "We provide end-to-end digital product development across website development, custom web applications and SaaS platforms, custom business software, UI/UX design, e-commerce development, and ongoing maintenance & technical support.",
+      "We provide end-to-end digital product development across website development, custom web applications and SaaS platforms, custom business software, UI/UX design, e-commerce development, SEO & search optimization, and ongoing maintenance & technical support.",
   },
   {
     question: "What types of projects do you accept?",
@@ -32,7 +32,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What technologies do you work with?",
     answer:
-      "Our primary web stack centers on TypeScript, React, Next.js, Node.js, PostgreSQL, Tailwind CSS, and Three.js/GSAP for interactive experiences, alongside headless CMS and payment platforms like Stripe.",
+      "Our primary web stack centers on TypeScript, React.js, Next.js, Node.js, PostgreSQL, Tailwind CSS, Laravel, and Vue/Nuxt.js, alongside payment platforms like Stripe and Razorpay.",
   },
   {
     question: "How do you estimate project costs?",

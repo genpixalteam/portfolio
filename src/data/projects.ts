@@ -42,7 +42,7 @@ export const projects: ProjectCaseStudy[] = [
       "A full-featured online marketplace for industrial automation and electrical products serving OEMs, panel builders, system integrators, and maintenance teams across India.",
     technologies: [
       "Next.js",
-      "React",
+      "React.js",
       "TypeScript",
       "Tailwind CSS",
       "Razorpay",
@@ -63,8 +63,8 @@ export const projects: ProjectCaseStudy[] = [
       "Built the complete e-commerce storefront end to end with dynamic category/brand browsing, Razorpay checkout (cards, UPI, RuPay), order tracking, seller tools, and full SEO/GTM tracking.",
     liveUrl: "https://www.industry-mart.com",
     screenshots: {
-      desktop: "/projects/industry-mart-desktop.png",
-      mobile: "/projects/industry-mart-mobile.png",
+      desktop: "/projects/industry-mart-v2-desktop.png",
+      mobile: "/projects/industry-mart-v2-mobile.png",
     },
     caseStudy: {
       introduction:
@@ -177,7 +177,7 @@ export const projects: ProjectCaseStudy[] = [
     shortDescription:
       "A corporate website for a government-approved electrical contracting company showcasing HT/LT cable laying, solar plant commissioning, industrial green/brownfield projects, and AMC/ARC services.",
     technologies: [
-      "React",
+      "React.js",
       "Vite",
       "JavaScript",
       "Tailwind CSS",
@@ -199,8 +199,8 @@ export const projects: ProjectCaseStudy[] = [
       "Built a fast, responsive corporate website highlighting core engineering services, mission/vision, and verified Google Reviews with lead-generation tracking.",
     liveUrl: "https://www.krishivainnovatives.com/",
     screenshots: {
-      desktop: "/projects/krishiva-innovatives-desktop.png",
-      mobile: "/projects/krishiva-innovatives-mobile.png",
+      desktop: "/projects/krishiva-innovatives-v2-desktop.png",
+      mobile: "/projects/krishiva-innovatives-v2-mobile.png",
     },
     caseStudy: {
       introduction:
@@ -404,7 +404,7 @@ export const projects: ProjectCaseStudy[] = [
     industry: "Travel & Transportation",
     shortDescription:
       "A local-SEO-optimized business website for an Ahmedabad taxi and cab rental service specializing in Innova and Innova Crysta local and outstation trips.",
-    technologies: ["Next.js", "React", "Tailwind CSS", "Vercel", "Technical SEO"],
+    technologies: ["Next.js", "React.js", "Tailwind CSS", "Vercel", "Technical SEO"],
     mainFeatures: [
       "Vehicle showcase for Innova and Innova Crysta rentals",
       "Direct call-to-book and ride inquiry experience",
@@ -419,8 +419,8 @@ export const projects: ProjectCaseStudy[] = [
       "Designed and built a fast, mobile-first business website tailored for local search visibility and immediate booking inquiries.",
     liveUrl: "https://kpjtravelagency.vercel.app/",
     screenshots: {
-      desktop: "/projects/kpj-travels-desktop.png",
-      mobile: "/projects/kpj-travels-mobile.png",
+      desktop: "/projects/kpj-travels-vercel-desktop.png",
+      mobile: "/projects/kpj-travels-vercel-mobile.png",
     },
     caseStudy: {
       introduction:

@@ -83,7 +83,7 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative overflow-hidden border-b border-border bg-surface bg-architectural-grid"
     >
-      <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-20">
+      <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl grid-cols-1 items-center gap-6 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-20">
         {/* Editorial Copy Column */}
         <div className="relative z-10 lg:col-span-6">
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
@@ -131,14 +131,14 @@ export function HeroSection() {
               <p className="mt-1">Clarity-first interfaces</p>
             </div>
             <div>
-              <p className="font-mono uppercase tracking-wider text-ink">Full Lifecycle</p>
-              <p className="mt-1">Architecture to support</p>
+              <p className="font-mono uppercase tracking-wider text-ink">SEO &amp; Growth</p>
+              <p className="mt-1">Search-ready &amp; supported</p>
             </div>
           </div>
         </div>
 
         {/* Interactive 3D Composition Column */}
-        <div className="relative h-[360px] w-full sm:h-[440px] lg:col-span-6 lg:h-[560px]">
+        <div className="relative h-[300px] w-full sm:h-[420px] lg:col-span-6 lg:h-[560px]">
           {!ready ? (
             <HeroFallback />
           ) : (

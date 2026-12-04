@@ -26,15 +26,15 @@ export const company = {
     "We favor clean architecture, maintainable codebases, and measurable performance over short-lived visual gimmicks.",
   ],
   location: "Remote-First Engineering Team",
-  // Clearly marked placeholders — replace with real GenPixel contact details
   contact: {
-    email: "hello@genpixel.example",
-    phone: "+1 (000) 000-0000",
+    email: "genpixal@gmail.com",
+    phone: "+91 8128464988 / +91 8866164138",
+    phones: ["+91 8128464988", "+91 8866164138"],
     whatsappUrl: "",
     linkedinUrl: "",
     githubUrl: "",
     xUrl: "",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   nav: [
     { label: "Home", href: "/" },

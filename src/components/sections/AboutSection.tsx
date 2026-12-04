@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { company } from "@/data/company";
 
 export function AboutSection() {
@@ -19,14 +17,6 @@ export function AboutSection() {
           <p className="mt-6 text-base leading-relaxed text-ink-muted sm:text-lg">
             {company.aboutSummary}
           </p>
-
-          <Link
-            href="/about"
-            className="mt-8 inline-flex items-center gap-2 rounded-sm border border-ink/25 bg-surface-elevated px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
-          >
-            About Our Team
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
 
         <div className="flex flex-col justify-between border border-border bg-surface-elevated p-6 sm:p-10 lg:col-span-6">

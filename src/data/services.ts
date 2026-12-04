@@ -8,7 +8,7 @@ export interface ServiceCategory {
   idealFor: string;
   offerings: string[];
   deliverables: string[];
-  visualType: "browser" | "dashboard" | "architecture" | "wireframe" | "commerce" | "support";
+  visualType: "browser" | "dashboard" | "architecture" | "wireframe" | "commerce" | "support" | "seo";
 }
 
 export const services: ServiceCategory[] = [
@@ -170,6 +170,33 @@ export const services: ServiceCategory[] = [
       "Incremental feature sprints",
     ],
     visualType: "support",
+  },
+  {
+    slug: "seo-services",
+    code: "07",
+    title: "SEO & Search Optimization",
+    shortTitle: "SEO Services",
+    summary:
+      "Technical SEO, local search optimization, structured schema markup, and Core Web Vitals engineering to grow qualified organic traffic.",
+    businessBenefit:
+      "Improves search rankings for high-intent customer keywords and turns organic website visits into measurable business inquiries.",
+    idealFor: "Local service businesses, e-commerce stores, and B2B platforms.",
+    offerings: [
+      "Technical SEO Audits & Fixes",
+      "Local SEO & Google Business Optimization",
+      "On-Page SEO & Keyword Architecture",
+      "Structured Data & Schema Markup",
+      "Core Web Vitals & Speed Optimization",
+      "Google Tag Manager & Analytics Setup",
+      "E-Commerce Product & Category SEO",
+    ],
+    deliverables: [
+      "Full technical & indexation audit",
+      "Semantic metadata, Open Graph & XML sitemaps",
+      "Local keyword targeting & landing page structure",
+      "GA4, Search Console & conversion tracking setup",
+    ],
+    visualType: "seo",
   },
 ];
 

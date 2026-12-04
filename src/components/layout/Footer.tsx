@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
-import { projects } from "@/data/projects";
 import { GenPixelLogo } from "@/components/brand/GenPixelLogo";
 
 export function Footer() {
@@ -82,28 +81,33 @@ export function Footer() {
 
           <div className="lg:col-span-3">
             <h3 className="font-mono text-xs uppercase tracking-widest text-ink-on-dark-muted">
-              Selected Work & Contact
+              Contact
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {projects.map((project) => (
-                <li key={project.slug}>
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="text-ink-on-dark/80 transition-colors hover:text-ink-on-dark"
-                  >
-                    {project.category}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 border-t border-border-dark pt-5 text-sm">
+            <div className="mt-4 text-sm">
               <p className="font-mono text-xs text-ink-on-dark-muted">
-                Direct Inquiries{" "}
-                {company.contact.isPlaceholder ? "(Placeholder)" : ""}
+                Direct Inquiries
               </p>
-              <p className="mt-1.5 text-ink-on-dark">{company.contact.email}</p>
-              <p className="mt-1 text-ink-on-dark-muted">{company.contact.phone}</p>
+              <a
+                href={`mailto:${company.contact.email}`}
+                className="mt-1.5 block text-ink-on-dark transition-colors hover:text-accent"
+              >
+                {company.contact.email}
+              </a>
+              <div className="mt-1 flex flex-wrap gap-x-2 text-ink-on-dark-muted">
+                {company.contact.phones.map((num, idx) => (
+                  <span key={num} className="inline-flex items-center gap-2">
+                    <a
+                      href={`tel:${num.replace(/\s+/g, "")}`}
+                      className="transition-colors hover:text-ink-on-dark"
+                    >
+                      {num}
+                    </a>
+                    {idx < company.contact.phones.length - 1 && (
+                      <span aria-hidden="true">/</span>
+                    )}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>

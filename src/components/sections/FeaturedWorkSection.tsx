@@ -174,9 +174,10 @@ export function FeaturedWorkSection() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-medium text-ink-muted hover:text-ink"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
                       >
-                        Live Site &nearr;
+                        Live Site
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}
                   </div>

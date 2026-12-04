@@ -50,7 +50,8 @@ export default function OpenGraphImage() {
             {company.tagline}
           </div>
           <div style={{ fontSize: "26px", color: "#A1A098", maxWidth: "820px" }}>
-            Websites, Custom Web Applications, Software Engineering &amp; UI/UX
+            Websites, Web Applications, E-Commerce, SEO &amp; UI/UX
+            Websites, Web Applications, E-Commerce, SEO &amp; UI/UX
           </div>
         </div>
       </div>

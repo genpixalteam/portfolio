@@ -4,7 +4,7 @@ import { useState } from "react";
 import { techStack } from "@/data/techStack";
 
 const architectureNodes = [
-  { id: "frontend", label: "Frontend UI", role: "Vue / Nuxt.js, Next.js, jQuery" },
+  { id: "frontend", label: "Frontend UI", role: "React.js, Next.js, Vue / Nuxt.js" },
   { id: "backend", label: "Backend & APIs", role: "PHP, Laravel, Node.js, REST" },
   { id: "databases", label: "Data Layer", role: "MySQL, PostgreSQL, Redis" },
   { id: "cloud", label: "Cloud & Edge", role: "Cloudflare Workers, Vercel, AWS" },

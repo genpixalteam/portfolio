@@ -111,17 +111,17 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
     ctx.fillStyle = "#9A9990";
     ctx.fillText("04 / RESPONSIVE COMPONENT SYSTEM", 128, 882);
   } else if (variant === "browser") {
-    // Dark-mode Studio Web Platform UI (blends naturally into dark Studio Monitor)
-    ctx.fillStyle = "#0E0F11";
+    // Warm Stone & Forest Emerald Studio Platform UI (matches site theme)
+    ctx.fillStyle = "#FCFBF8";
     ctx.fillRect(0, 0, w, h);
 
     // Subtle top browser chrome
-    ctx.fillStyle = "#17181C";
+    ctx.fillStyle = "#EBE8E0";
     ctx.fillRect(0, 0, w, 78);
-    ctx.fillStyle = "#26282E";
+    ctx.fillStyle = "#DFDCD4";
     ctx.fillRect(0, 77, w, 2);
 
-    ["#059669", "#D9A441", "#4ADE80"].forEach((color, idx) => {
+    ["#059669", "#D9A441", "#9CA8A0"].forEach((color, idx) => {
       ctx.beginPath();
       ctx.arc(48 + idx * 32, 39, 8, 0, Math.PI * 2);
       ctx.fillStyle = color;
@@ -129,18 +129,18 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
     });
 
     drawRoundedRect(ctx, 210, 18, w - 420, 42, 8);
-    ctx.fillStyle = "#0E0F11";
+    ctx.fillStyle = "#FCFBF8";
     ctx.fill();
-    ctx.fillStyle = "#9A9990";
+    ctx.fillStyle = "#57605A";
     ctx.font = `500 20px ${mono}`;
     ctx.fillText("app.genpixel.studio / workspace", 244, 46);
 
     // App Header
-    ctx.fillStyle = "#F4F3EE";
+    ctx.fillStyle = "#141916";
     ctx.font = `700 32px ${sans}`;
-    ctx.fillText("GenPixel", 112, 162);
+    ctx.fillText("Genpixel", 112, 162);
 
-    ctx.fillStyle = "#9A9990";
+    ctx.fillStyle = "#57605A";
     ctx.font = `500 23px ${sans}`;
     ctx.fillText("Overview", 580, 160);
     ctx.fillText("Deployments", 740, 160);
@@ -158,48 +158,48 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
     ctx.font = `600 20px ${mono}`;
     ctx.fillText("PRODUCTION PLATFORM", 112, 266);
 
-    ctx.fillStyle = "#F4F3EE";
+    ctx.fillStyle = "#141916";
     ctx.font = `700 68px ${sans}`;
     ctx.fillText("Unified Web & Cloud", 112, 352);
     ctx.fillText("Operations Console.", 112, 432);
 
-    ctx.fillStyle = "#9A9990";
+    ctx.fillStyle = "#57605A";
     ctx.font = `400 26px ${sans}`;
     ctx.fillText("Real-time telemetry, role-based client portals, and", 112, 498);
     ctx.fillText("automated API workflows built for engineering teams.", 112, 538);
 
     // Action Buttons
     drawRoundedRect(ctx, 112, 594, 240, 62, 6);
-    ctx.fillStyle = "#F4F3EE";
+    ctx.fillStyle = "#141916";
     ctx.fill();
-    ctx.fillStyle = "#0E0F11";
+    ctx.fillStyle = "#FCFBF8";
     ctx.font = `600 22px ${sans}`;
     ctx.fillText("View Analytics", 156, 633);
 
     drawRoundedRect(ctx, 376, 594, 224, 62, 6);
-    ctx.strokeStyle = "#2E3038";
+    ctx.strokeStyle = "#DFDCD4";
     ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.fillStyle = "#F4F3EE";
+    ctx.fillStyle = "#141916";
     ctx.fillText("API Docs", 440, 633);
 
-    // Right Telemetry Card
+    // Right Telemetry Card (Deep Forest Contrast)
     drawRoundedRect(ctx, 1120, 236, 816, 468, 12);
-    ctx.fillStyle = "#16171B";
+    ctx.fillStyle = "#101512";
     ctx.fill();
-    ctx.strokeStyle = "#26282E";
+    ctx.strokeStyle = "#242E28";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = "#4ADE80";
+    ctx.fillStyle = "#10B981";
     ctx.font = `600 19px ${mono}`;
     ctx.fillText("● ALL SYSTEMS OPERATIONAL", 1172, 294);
 
-    ctx.fillStyle = "#F4F3EE";
+    ctx.fillStyle = "#F4F6F4";
     ctx.font = `700 44px ${sans}`;
     ctx.fillText("99.98% Uptime", 1172, 360);
 
-    ctx.fillStyle = "#9A9990";
+    ctx.fillStyle = "#9CA8A0";
     ctx.font = `400 21px ${mono}`;
     ctx.fillText("p95 Latency: 24ms  |  Edge Nodes: 38", 1172, 404);
 
@@ -207,7 +207,7 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
     const spark = [72, 98, 86, 124, 112, 152, 144, 182, 168, 198, 188, 214];
     spark.forEach((val, idx) => {
       const bx = 1172 + idx * 60;
-      ctx.fillStyle = idx >= 9 ? "#059669" : "#2A2C32";
+      ctx.fillStyle = idx >= 9 ? "#059669" : "#242E28";
       ctx.fillRect(bx, 664 - val, 38, val);
     });
 
@@ -220,9 +220,9 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
     cards.forEach((card, i) => {
       const cx = 112 + i * 624;
       drawRoundedRect(ctx, cx, 780, 584, 380, 10);
-      ctx.fillStyle = "#16171B";
+      ctx.fillStyle = "#F5F3EE";
       ctx.fill();
-      ctx.strokeStyle = "#26282E";
+      ctx.strokeStyle = "#DFDCD4";
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -230,18 +230,18 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
       ctx.font = `600 20px ${mono}`;
       ctx.fillText(card.code, cx + 40, 848);
 
-      ctx.fillStyle = "#F4F3EE";
+      ctx.fillStyle = "#141916";
       ctx.font = `600 34px ${sans}`;
       ctx.fillText(card.title, cx + 40, 910);
 
-      ctx.fillStyle = "#9A9990";
+      ctx.fillStyle = "#57605A";
       ctx.font = `500 26px ${mono}`;
       ctx.fillText(card.metric, cx + 40, 968);
 
-      ctx.fillStyle = "#2A2C32";
+      ctx.fillStyle = "#DFDCD4";
       ctx.fillRect(cx + 40, 1020, 504, 2);
 
-      ctx.fillStyle = "#F4F3EE";
+      ctx.fillStyle = "#141916";
       ctx.font = `500 20px ${mono}`;
       ctx.fillText("INSPECT MODULE →", cx + 40, 1094);
     });

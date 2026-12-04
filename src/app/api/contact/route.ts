@@ -6,8 +6,6 @@ const inquirySchema = z.object({
   workEmail: z.string().trim().email("Please enter a valid work email address."),
   companyName: z.string().trim().min(1, "Please enter your company or business name."),
   serviceRequired: z.string().trim().min(1, "Please select a service."),
-  budget: z.string().trim().optional(),
-  timeline: z.string().trim().min(1, "Please select an expected timeline."),
   projectDescription: z
     .string()
     .trim()
