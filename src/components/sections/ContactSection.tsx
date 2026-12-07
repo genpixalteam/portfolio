@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, Info, Loader2, Send } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  Info,
+  Loader2,
+  Mail,
+  Phone,
+  Send,
+} from "lucide-react";
 import { GOOGLE_SCRIPT_URL, isGoogleScriptConfigured } from "@/config/leads";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
@@ -13,6 +22,8 @@ export function ContactSection() {
     workEmail: "",
     companyName: "",
     serviceRequired: services[0]?.title ?? "",
+    budgetRange: "",
+    timeline: "",
     projectDescription: "",
     websiteTrap: "",
   });
@@ -118,6 +129,8 @@ export function ContactSection() {
         workEmail: "",
         companyName: "",
         serviceRequired: services[0]?.title ?? "",
+        budgetRange: "",
+        timeline: "",
         projectDescription: "",
         websiteTrap: "",
       });
@@ -153,37 +166,74 @@ export function ContactSection() {
           </p>
 
           <div className="mt-8 space-y-4 border-t border-border pt-6 text-sm">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                Business Email {company.contact.isPlaceholder ? "(Placeholder)" : ""}
-              </p>
-              <a
-                href={`mailto:${company.contact.email}`}
-                className="mt-1 inline-block font-medium text-ink transition-colors hover:text-accent"
-              >
-                {company.contact.email}
-              </a>
-            </div>
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                Contact Number {company.contact.isPlaceholder ? "(Placeholder)" : ""}
-              </p>
-              <div className="mt-1 flex flex-wrap items-center gap-2 font-medium text-ink">
-                {company.contact.phones.map((num, idx) => (
-                  <span key={num} className="inline-flex items-center gap-2">
-                    <a
-                      href={`tel:${num.replace(/\s+/g, "")}`}
-                      className="transition-colors hover:text-accent"
-                    >
-                      {num}
-                    </a>
-                    {idx < company.contact.phones.length - 1 && (
-                      <span aria-hidden="true" className="text-ink-muted">/</span>
-                    )}
-                  </span>
-                ))}
+            <div className="flex items-start gap-3">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  Business Email {company.contact.isPlaceholder ? "(Placeholder)" : ""}
+                </p>
+                <a
+                  href={`mailto:${company.contact.email}`}
+                  className="mt-1 inline-block font-medium text-ink transition-colors hover:text-accent"
+                >
+                  {company.contact.email}
+                </a>
               </div>
             </div>
+            <div className="flex items-start gap-3">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  Contact Number {company.contact.isPlaceholder ? "(Placeholder)" : ""}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-2 font-medium text-ink">
+                  {company.contact.phones.map((num, idx) => (
+                    <span key={num} className="inline-flex items-center gap-2">
+                      <a
+                        href={`tel:${num.replace(/\s+/g, "")}`}
+                        className="transition-colors hover:text-accent"
+                      >
+                        {num}
+                      </a>
+                      {idx < company.contact.phones.length - 1 && (
+                        <span aria-hidden="true" className="text-ink-muted">/</span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  Response Time
+                </p>
+                <p className="mt-1 font-medium text-ink">
+                  Within 1 business day
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 border-t border-border pt-6">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+              What Happens Next
+            </p>
+            <ol className="mt-3 space-y-2.5 text-sm text-ink-muted">
+              <li className="flex gap-2.5">
+                <span className="font-mono text-xs text-accent">01</span>
+                <span>We review your scope within 24 hours.</span>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="font-mono text-xs text-accent">02</span>
+                <span>30-minute direct technical discovery call.</span>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="font-mono text-xs text-accent">03</span>
+                <span>Written milestone plan &amp; transparent estimate.</span>
+              </li>
+            </ol>
           </div>
         </div>
 
@@ -224,11 +274,14 @@ export function ContactSection() {
                     setFormState((s) => ({ ...s, fullName: e.target.value }))
                   }
                   aria-invalid={Boolean(errors.fullName)}
+                  aria-describedby={errors.fullName?.[0] ? "fullName-error" : undefined}
                   className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
                   placeholder="Alex Morgan"
                 />
                 {errors.fullName?.[0] && (
-                  <p className="mt-1 text-xs text-accent">{errors.fullName[0]}</p>
+                  <p id="fullName-error" className="mt-1 text-xs text-error">
+                    {errors.fullName[0]}
+                  </p>
                 )}
               </div>
 
@@ -249,11 +302,14 @@ export function ContactSection() {
                     setFormState((s) => ({ ...s, workEmail: e.target.value }))
                   }
                   aria-invalid={Boolean(errors.workEmail)}
+                  aria-describedby={errors.workEmail?.[0] ? "workEmail-error" : undefined}
                   className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
                   placeholder="alex@company.com"
                 />
                 {errors.workEmail?.[0] && (
-                  <p className="mt-1 text-xs text-accent">{errors.workEmail[0]}</p>
+                  <p id="workEmail-error" className="mt-1 text-xs text-error">
+                    {errors.workEmail[0]}
+                  </p>
                 )}
               </div>
             </div>
@@ -264,23 +320,23 @@ export function ContactSection() {
                   htmlFor="companyName"
                   className="block font-mono text-xs uppercase tracking-wider text-ink"
                 >
-                  Company / Business Name *
+                  Company / Business Name <span className="text-ink-muted">(Optional)</span>
                 </label>
                 <input
                   id="companyName"
                   name="companyName"
                   type="text"
-                  required
                   value={formState.companyName}
                   onChange={(e) =>
                     setFormState((s) => ({ ...s, companyName: e.target.value }))
                   }
                   aria-invalid={Boolean(errors.companyName)}
+                  aria-describedby={errors.companyName?.[0] ? "companyName-error" : undefined}
                   className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
                   placeholder="Acme Operations Ltd."
                 />
                 {errors.companyName?.[0] && (
-                  <p className="mt-1 text-xs text-accent">
+                  <p id="companyName-error" className="mt-1 text-xs text-error">
                     {errors.companyName[0]}
                   </p>
                 )}
@@ -314,6 +370,55 @@ export function ContactSection() {
               </div>
             </div>
 
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="budgetRange"
+                  className="block font-mono text-xs uppercase tracking-wider text-ink"
+                >
+                  Estimated Budget <span className="text-ink-muted">(Optional)</span>
+                </label>
+                <select
+                  id="budgetRange"
+                  name="budgetRange"
+                  value={formState.budgetRange}
+                  onChange={(e) =>
+                    setFormState((s) => ({ ...s, budgetRange: e.target.value }))
+                  }
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+                >
+                  <option value="">Not sure yet</option>
+                  <option value="Under $2,500">Under $2,500</option>
+                  <option value="$2,500 – $7,500">$2,500 – $7,500</option>
+                  <option value="$7,500 – $15,000">$7,500 – $15,000</option>
+                  <option value="$15,000+">$15,000+</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="timeline"
+                  className="block font-mono text-xs uppercase tracking-wider text-ink"
+                >
+                  Target Timeline <span className="text-ink-muted">(Optional)</span>
+                </label>
+                <select
+                  id="timeline"
+                  name="timeline"
+                  value={formState.timeline}
+                  onChange={(e) =>
+                    setFormState((s) => ({ ...s, timeline: e.target.value }))
+                  }
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+                >
+                  <option value="">Flexible</option>
+                  <option value="ASAP (2–4 weeks)">ASAP (2–4 weeks)</option>
+                  <option value="1–2 months">1–2 months</option>
+                  <option value="3+ months">3+ months</option>
+                </select>
+              </div>
+            </div>
+
             <div>
               <label
                 htmlFor="projectDescription"
@@ -334,11 +439,14 @@ export function ContactSection() {
                   }))
                 }
                 aria-invalid={Boolean(errors.projectDescription)}
+                aria-describedby={
+                  errors.projectDescription?.[0] ? "projectDescription-error" : undefined
+                }
                 className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
                 placeholder="Briefly describe your goals, key users, and core features..."
               />
               {errors.projectDescription?.[0] && (
-                <p className="mt-1 text-xs text-accent">
+                <p id="projectDescription-error" className="mt-1 text-xs text-error">
                   {errors.projectDescription[0]}
                 </p>
               )}
@@ -352,7 +460,7 @@ export function ContactSection() {
                     ? "border-emerald-700/30 bg-emerald-50 text-emerald-950"
                     : status === "unconfigured"
                       ? "border-amber-700/30 bg-amber-50 text-amber-950"
-                      : "border-accent/40 bg-accent/10 text-ink"
+                      : "border-error/40 bg-error-surface text-error"
                 }`}
               >
                 {status === "success" ? (
@@ -360,7 +468,7 @@ export function ContactSection() {
                 ) : status === "unconfigured" ? (
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                 ) : (
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-error" />
                 )}
                 <span>{statusMessage}</span>
               </div>

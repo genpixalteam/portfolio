@@ -26,7 +26,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <FeaturedWorkSection />
+      <FeaturedWorkSection showFilters />
       <ContactSection />
     </>
   );

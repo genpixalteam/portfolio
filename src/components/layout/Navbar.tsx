@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { company } from "@/data/company";
 import { GenPixelLogo } from "@/components/brand/GenPixelLogo";
@@ -13,7 +12,6 @@ export function Navbar() {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
 
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
@@ -106,47 +104,41 @@ export function Navbar() {
         </button>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
-            className="border-b border-border bg-surface-elevated px-4 pb-6 pt-3 md:hidden"
-          >
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-              {company.nav.map((item) => {
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex min-h-[44px] items-center justify-between rounded-sm px-3 py-3 text-base font-medium ${
-                      active
-                        ? "bg-surface-muted text-ink"
-                        : "text-ink-muted hover:bg-surface-muted/60 hover:text-ink"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {active && <span className="font-mono text-xs text-accent">&bull;</span>}
-                  </Link>
-                );
-              })}
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="mt-3 inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
-              >
-                Start a Project
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className="border-b border-border bg-surface-elevated px-4 pb-6 pt-3 transition-opacity duration-150 md:hidden"
+        >
+          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
+            {company.nav.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex min-h-[44px] items-center justify-between rounded-sm px-3 py-3 text-base font-medium ${
+                    active
+                      ? "bg-surface-muted text-ink"
+                      : "text-ink-muted hover:bg-surface-muted/60 hover:text-ink"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {active && <span className="font-mono text-xs text-accent">&bull;</span>}
+                </Link>
+              );
+            })}
+            <Link
+              href="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="mt-3 inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            >
+              Start a Project
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

@@ -1,5 +1,4 @@
 import { HeroSection } from "@/components/sections/HeroSection";
-// import { ScrollytellingSection } from "@/components/sections/ScrollytellingSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { FeaturedWorkSection } from "@/components/sections/FeaturedWorkSection";
 import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
@@ -13,9 +12,15 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      {/* <ScrollytellingSection /> */}
       <ServicesSection />
-      <FeaturedWorkSection />
+      <FeaturedWorkSection
+        featuredSlugs={[
+          "fixsy",
+          "industry-mart",
+          "raaga-music-therapy",
+          "findmy-jaguar",
+        ]}
+      />
       <WhyChooseUsSection />
       <ProcessTimelineSection />
       <TechStackSection />

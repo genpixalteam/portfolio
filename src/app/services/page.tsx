@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { services } from "@/data/services";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -13,18 +14,67 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="border-b border-border bg-surface bg-architectural-grid py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            Services
-          </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-            Complete software &amp; web development capabilities.
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            Every engagement is structured around your business goals, user
-            workflows, and long-term maintainability.
-          </p>
+      <section className="border-b border-border bg-surface bg-architectural-grid py-16 lg:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-widest text-accent">
+              Services
+            </p>
+            <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+              Complete software &amp; web development capabilities.
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+              Every engagement is structured around your business goals, user
+              workflows, and long-term maintainability.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-sm bg-accent px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+              >
+                Discuss Your Scope
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/work"
+                className="inline-flex items-center gap-2 rounded-sm border border-ink/25 bg-surface-elevated px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
+              >
+                View Delivered Work
+              </Link>
+            </div>
+          </div>
+
+          <aside
+            aria-label="Service Directory"
+            className="border border-border bg-surface-elevated p-5 sm:p-6 lg:col-span-5"
+          >
+            <p className="border-b border-border pb-3 font-mono text-xs uppercase tracking-widest text-ink-muted">
+              Jump to Capability
+            </p>
+            <ul className="mt-3 divide-y divide-border">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <a
+                    href={`#${service.slug}`}
+                    className="group flex items-center justify-between py-2.5 text-sm transition-colors hover:text-accent"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="font-mono text-xs text-accent">
+                        {service.code}
+                      </span>
+                      <span className="font-medium text-ink group-hover:text-accent">
+                        {service.title}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -33,12 +83,16 @@ export default function ServicesPage() {
           {services.map((service) => (
             <article
               key={service.slug}
-              className="grid grid-cols-1 gap-8 border border-border bg-surface-elevated p-6 sm:p-10 lg:grid-cols-12"
+              id={service.slug}
+              className="grid scroll-mt-24 grid-cols-1 gap-8 border border-border bg-surface-elevated p-6 sm:p-10 lg:grid-cols-12"
             >
               <div className="lg:col-span-5">
-                <span className="font-mono text-xs text-accent">
-                  {service.code} / {service.idealFor}
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <ServiceIcon type={service.visualType} className="h-4 w-4 text-accent" />
+                  <span className="font-mono text-xs text-accent">
+                    {service.code} / {service.idealFor}
+                  </span>
+                </div>
                 <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                   {service.title}
                 </h2>

@@ -17,6 +17,19 @@ export function AboutSection() {
           <p className="mt-6 text-base leading-relaxed text-ink-muted sm:text-lg">
             {company.aboutSummary}
           </p>
+
+          <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-border pt-6">
+            {company.studioMetrics.map((metric) => (
+              <div key={metric.label}>
+                <dt className="font-mono text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                  {metric.value}
+                </dt>
+                <dd className="mt-1 text-xs leading-snug text-ink-muted">
+                  {metric.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <div className="flex flex-col justify-between border border-border bg-surface-elevated p-6 sm:p-10 lg:col-span-6">

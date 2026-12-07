@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { services } from "@/data/services";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 
 export function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -33,8 +34,72 @@ export function ServicesSection() {
           </Link>
         </div>
 
-        {/* Asymmetric Split Index + Active Detail Panel */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        {/* Mobile & Tablet Inline Accordion (< lg) */}
+        <div className="mt-10 divide-y divide-border border-y border-border lg:hidden">
+          {services.map((service, idx) => {
+            const isOpen = idx === activeIndex;
+            return (
+              <div key={service.slug}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`mobile-service-panel-${service.slug}`}
+                  onClick={() => setActiveIndex(isOpen ? -1 : idx)}
+                  className="flex w-full items-center justify-between gap-4 px-2 py-4 text-left"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs text-accent">
+                      {service.code}
+                    </span>
+                    <ServiceIcon type={service.visualType} className="h-4 w-4 text-ink-muted" />
+                    <span className="text-base font-medium text-ink">
+                      {service.title}
+                    </span>
+                  </div>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${
+                      isOpen ? "rotate-180 text-accent" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {isOpen && (
+                  <div
+                    id={`mobile-service-panel-${service.slug}`}
+                    className="space-y-4 border-t border-border bg-surface-elevated p-5"
+                  >
+                    <p className="text-sm leading-relaxed text-ink-muted">
+                      {service.summary}
+                    </p>
+                    <p className="border-l-2 border-accent pl-3 text-sm font-medium text-ink">
+                      {service.businessBenefit}
+                    </p>
+                    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {service.offerings.map((item) => (
+                        <li key={item} className="flex items-center gap-2 text-sm text-ink">
+                          <Check className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="inline-flex items-center gap-2 rounded-sm bg-ink px-4 py-2 text-sm font-medium text-surface transition-colors hover:bg-accent hover:text-white"
+                      >
+                        Explore {service.shortTitle}
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Asymmetric Split Index + Active Detail Panel (lg+) */}
+        <div className="mt-12 hidden grid-cols-12 gap-12 lg:grid">
           <div
             role="tablist"
             aria-label="Service Categories"
@@ -45,9 +110,11 @@ export function ServicesSection() {
               return (
                 <button
                   key={service.slug}
+                  id={`service-tab-${service.slug}`}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls={`service-panel-${activeService.slug}`}
                   onClick={() => setActiveIndex(idx)}
                   onKeyDown={(e) => {
                     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
@@ -70,7 +137,7 @@ export function ServicesSection() {
                       : "hover:bg-surface-muted/60"
                   }`}
                 >
-                  <div className="flex items-baseline gap-4">
+                  <div className="flex items-center gap-3.5">
                     <span
                       className={`font-mono text-xs ${
                         isSelected ? "text-accent" : "text-ink-muted"
@@ -78,6 +145,10 @@ export function ServicesSection() {
                     >
                       {service.code}
                     </span>
+                    <ServiceIcon
+                      type={service.visualType}
+                      className={`h-4 w-4 ${isSelected ? "text-accent" : "text-ink-muted"}`}
+                    />
                     <span className="text-lg font-medium tracking-tight text-ink">
                       {service.title}
                     </span>
@@ -96,8 +167,10 @@ export function ServicesSection() {
           </div>
 
           <div
+            id={`service-panel-${activeService.slug}`}
             role="tabpanel"
-            className="flex flex-col justify-between border border-border bg-surface-elevated p-6 sm:p-10 lg:col-span-7"
+            aria-labelledby={`service-tab-${activeService.slug}`}
+            className="flex flex-col justify-between border border-border bg-surface-elevated p-10 lg:col-span-7"
           >
             <div>
               <div className="flex items-center justify-between border-b border-border pb-4">

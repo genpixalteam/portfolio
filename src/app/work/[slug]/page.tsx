@@ -31,11 +31,16 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const currentIndex = projects.findIndex((p) => p.slug === slug);
+  const project = currentIndex >= 0 ? projects[currentIndex] : undefined;
 
   if (!project) {
     notFound();
   }
+
+  const prevProject =
+    projects[(currentIndex - 1 + projects.length) % projects.length];
+  const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
     <>
@@ -91,15 +96,28 @@ export default async function CaseStudyPage({
                   Live Project
                 </p>
                 {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
-                  >
-                    Visit Live Website
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                  <div className="mt-1 flex flex-wrap items-center gap-4">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+                    >
+                      Visit Live Website
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                    {project.secondaryUrl && (
+                      <a
+                        href={project.secondaryUrl.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-accent hover:underline"
+                      >
+                        {project.secondaryUrl.label}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
                 ) : (
                   <p className="mt-1 text-sm text-ink-muted">
                     Private / Pending Link
@@ -231,7 +249,7 @@ export default async function CaseStudyPage({
           </section>
 
           {project.measurableResults && project.measurableResults.length > 0 && (
-            <section className="grid grid-cols-1 gap-8 md:grid-cols-12">
+            <section className="grid grid-cols-1 gap-8 border-b border-border pb-10 md:grid-cols-12">
               <h2 className="font-mono text-xs uppercase tracking-widest text-accent md:col-span-4">
                 05 / Measurable Results
               </h2>
@@ -242,6 +260,35 @@ export default async function CaseStudyPage({
               </ul>
             </section>
           )}
+
+          {/* Previous / Next Case Study Navigation */}
+          <nav
+            aria-label="Case Study Navigation"
+            className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2"
+          >
+            <Link
+              href={`/work/${prevProject.slug}`}
+              className="group border border-border bg-surface-elevated p-5 transition-colors hover:border-accent"
+            >
+              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                &larr; Previous Case Study
+              </span>
+              <p className="mt-1.5 font-medium text-ink group-hover:text-accent">
+                {prevProject.name}
+              </p>
+            </Link>
+            <Link
+              href={`/work/${nextProject.slug}`}
+              className="group border border-border bg-surface-elevated p-5 text-left transition-colors hover:border-accent sm:text-right"
+            >
+              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                Next Case Study &rarr;
+              </span>
+              <p className="mt-1.5 font-medium text-ink group-hover:text-accent">
+                {nextProject.name}
+              </p>
+            </Link>
+          </nav>
         </div>
       </article>
 

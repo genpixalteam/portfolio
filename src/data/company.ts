@@ -40,10 +40,14 @@ export const company = {
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: "Work", href: "/work" },
-    { label: "Process", href: "/process" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
+  studioMetrics: [
+    { value: "8+", label: "Production Platforms Shipped" },
+    { value: "Direct", label: "Engineer-to-Client Access" },
+    { value: "< 24h", label: "Discovery Response SLA" },
+  ],
   whyChooseUs: [
     {
       id: "direct-access",

@@ -90,10 +90,10 @@ export function ProcessTimelineSection() {
             </div>
 
             <Link
-              href="/process"
+              href="/about#process"
               className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-ink-on-dark underline decoration-border-dark underline-offset-4 transition-colors hover:decoration-accent"
             >
-              Read full process breakdown
+              Read full process &amp; tech stack
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

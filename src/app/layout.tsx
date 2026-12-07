@@ -17,7 +17,11 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://genpixel.example";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${company.name} — Software Engineering & Web Development Studio`,
     template: `%s | ${company.name}`,
@@ -27,6 +31,12 @@ export const metadata: Metadata = {
     title: `${company.name} — Software Engineering & Web Development Studio`,
     description: company.heroDescription,
     type: "website",
+    url: siteUrl,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${company.name} — Software Engineering & Web Development Studio`,
+    description: company.heroDescription,
   },
 };
 
@@ -41,6 +51,20 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface text-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              name: company.legalName,
+              description: company.heroDescription,
+              url: siteUrl,
+              email: company.contact.email,
+              areaServed: "Worldwide",
+            }),
+          }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"

@@ -1,9 +1,44 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 
-export function FeaturedWorkSection() {
+const filterOptions = [
+  { id: "all", label: "All Projects" },
+  { id: "ecommerce", label: "E-Commerce" },
+  { id: "saas", label: "SaaS & Web Apps" },
+  { id: "websites", label: "Websites" },
+] as const;
+
+type FilterId = (typeof filterOptions)[number]["id"];
+
+interface FeaturedWorkSectionProps {
+  featuredSlugs?: string[];
+  showFilters?: boolean;
+}
+
+export function FeaturedWorkSection({
+  featuredSlugs,
+  showFilters = false,
+}: FeaturedWorkSectionProps) {
+  const [activeFilter, setActiveFilter] = useState<FilterId>("all");
+
+  const baseProjects = featuredSlugs
+    ? projects.filter((p) => featuredSlugs.includes(p.slug))
+    : projects;
+
+  const visibleProjects =
+    !showFilters || activeFilter === "all"
+      ? baseProjects
+      : baseProjects.filter((p) => {
+          if (activeFilter === "ecommerce") return p.category.includes("E-Commerce");
+          if (activeFilter === "saas")
+            return p.category.includes("SaaS") || p.category.includes("Web Application");
+          return p.category.includes("Website");
+        });
   return (
     <section
       id="work"
@@ -28,8 +63,35 @@ export function FeaturedWorkSection() {
           </Link>
         </div>
 
-        <div className="mt-14 space-y-16">
-          {projects.map((project, index) => {
+        {showFilters && (
+          <div
+            role="group"
+            aria-label="Filter projects by category"
+            className="mt-8 flex flex-wrap gap-2"
+          >
+            {filterOptions.map((option) => {
+              const active = activeFilter === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setActiveFilter(option.id)}
+                  aria-pressed={active}
+                  className={`min-h-[40px] rounded-sm border px-4 py-2 font-mono text-xs transition-colors ${
+                    active
+                      ? "border-accent bg-accent text-white"
+                      : "border-border bg-surface-elevated text-ink-muted hover:border-ink hover:text-ink"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="mt-12 space-y-16">
+          {visibleProjects.map((project, index) => {
             const isEven = index % 2 === 0;
             return (
               <article
@@ -119,7 +181,7 @@ export function FeaturedWorkSection() {
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs uppercase tracking-widest text-accent">
-                      0{index + 1} / {project.industry}
+                      {String(index + 1).padStart(2, "0")} / {project.industry}
                     </span>
                     {project.isPlaceholder && (
                       <span className="border border-border bg-surface-muted px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted">

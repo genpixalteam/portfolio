@@ -1,33 +1,40 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { GenPixelLogo } from "@/components/brand/GenPixelLogo";
 
 export function Footer() {
+  const pathname = usePathname();
   const currentYear = 2026;
+  const showCtaBanner = pathname !== "/contact";
 
   return (
     <footer className="border-t border-border-dark bg-surface-dark text-ink-on-dark">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        {/* Final CTA Banner */}
-        <div className="flex flex-col justify-between gap-8 border-b border-border-dark pb-14 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent">
-              Ready to Build
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Have a software or web project in mind? Let&apos;s discuss your scope.
-            </h2>
+        {/* Final CTA Banner (hidden on /contact to avoid redundancy) */}
+        {showCtaBanner && (
+          <div className="flex flex-col justify-between gap-8 border-b border-border-dark pb-14 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-widest text-accent-on-dark">
+                Ready to Build
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Have a software or web project in mind? Let&apos;s discuss your scope.
+              </h2>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex w-fit items-center gap-2 rounded-sm bg-accent px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Start a Project
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex w-fit items-center gap-2 rounded-sm bg-accent px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Start a Project
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
+        )}
 
         {/* Footer Grid */}
         <div className="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">

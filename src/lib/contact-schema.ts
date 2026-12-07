@@ -3,11 +3,10 @@ import { z } from "zod";
 export const inquirySchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name."),
   workEmail: z.string().trim().email("Please enter a valid work email address."),
-  companyName: z
-    .string()
-    .trim()
-    .min(1, "Please enter your company or business name."),
+  companyName: z.string().trim().optional().default(""),
   serviceRequired: z.string().trim().min(1, "Please select a service."),
+  budgetRange: z.string().trim().optional().default(""),
+  timeline: z.string().trim().optional().default(""),
   projectDescription: z
     .string()
     .trim()
@@ -22,5 +21,7 @@ export interface FormErrors {
   workEmail?: string[];
   companyName?: string[];
   serviceRequired?: string[];
+  budgetRange?: string[];
+  timeline?: string[];
   projectDescription?: string[];
 }

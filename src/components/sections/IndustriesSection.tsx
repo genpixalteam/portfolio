@@ -1,4 +1,27 @@
+import {
+  Briefcase,
+  Building2,
+  Cloud,
+  Factory,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
+  Rocket,
+  ShoppingCart,
+} from "lucide-react";
 import { industries } from "@/data/industries";
+
+const industryIcons = {
+  Startups: Rocket,
+  "SaaS & Technology": Cloud,
+  "E-Commerce": ShoppingCart,
+  Healthcare: HeartPulse,
+  Education: GraduationCap,
+  "Real Estate": Building2,
+  Finance: Landmark,
+  "Professional Services": Briefcase,
+  Manufacturing: Factory,
+} as const;
 
 export function IndustriesSection() {
   return (
@@ -20,16 +43,28 @@ export function IndustriesSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-x-8 divide-y divide-border md:grid-cols-2 lg:grid-cols-3">
-          {industries.map((industry) => (
-            <div key={industry.name} className="py-5">
-              <h3 className="text-base font-medium tracking-tight text-ink">
-                {industry.name}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                {industry.focus}
-              </p>
-            </div>
-          ))}
+          {industries.map((industry) => {
+            const Icon =
+              industryIcons[industry.name as keyof typeof industryIcons] ??
+              Briefcase;
+            return (
+              <div key={industry.name} className="py-5">
+                <div className="flex items-center gap-2.5">
+                  <Icon
+                    className="h-4 w-4 shrink-0 text-accent"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-base font-medium tracking-tight text-ink">
+                    {industry.name}
+                  </h3>
+                </div>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                  {industry.focus}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

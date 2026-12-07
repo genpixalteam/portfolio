@@ -83,19 +83,39 @@ export function TechStackSection() {
         </div>
 
         {/* Categorized Technology Matrix */}
-        <div className="mt-8 grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
-          {techStack.map((group) => {
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {techStack.map((group, idx) => {
             const isHighlighted = group.id === selectedLayer;
+            const isLastOddDesktop =
+              idx === techStack.length - 1 && techStack.length % 3 === 1;
+            const isLastOddTablet =
+              idx === techStack.length - 1 && techStack.length % 2 === 1;
+
             return (
               <div
                 key={group.id}
-                className={`p-6 transition-colors ${
-                  isHighlighted ? "bg-surface-muted/70" : "bg-surface-elevated"
+                className={`border p-6 transition-colors ${
+                  isHighlighted
+                    ? "border-accent bg-surface ring-1 ring-inset ring-accent/35"
+                    : "border-border bg-surface-elevated"
+                } ${isLastOddTablet ? "md:col-span-2" : ""} ${
+                  isLastOddDesktop ? "lg:col-span-3" : "lg:col-span-1"
                 }`}
               >
-                <h3 className="text-base font-semibold tracking-tight text-ink">
-                  {group.label}
-                </h3>
+                <div className="flex items-center justify-between gap-2">
+                  <h3
+                    className={`text-base font-semibold tracking-tight ${
+                      isHighlighted ? "text-accent" : "text-ink"
+                    }`}
+                  >
+                    {group.label}
+                  </h3>
+                  {isHighlighted && (
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-accent">
+                      Selected
+                    </span>
+                  )}
+                </div>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                   {group.description}
                 </p>
@@ -103,7 +123,11 @@ export function TechStackSection() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="border border-border bg-surface px-2.5 py-1 font-mono text-xs text-ink"
+                      className={`border px-2.5 py-1 font-mono text-xs text-ink ${
+                        isHighlighted
+                          ? "border-accent/30 bg-surface-elevated"
+                          : "border-border bg-surface"
+                      }`}
                     >
                       {item}
                     </span>
