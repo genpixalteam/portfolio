@@ -45,7 +45,7 @@ export const services: ServiceCategory[] = [
     title: "Web Application Development",
     shortTitle: "Web Apps",
     summary:
-      "Interactive, data-driven web applications, SaaS platforms, and customer portals engineered for daily operational reliability.",
+      "Interactive, mobile-ready web applications, SaaS/MVP platforms, and customer portals engineered for daily operational reliability.",
     businessBenefit:
       "Streamlines customer self-service, centralizes operations, and scales reliably as your user base grows.",
     idealFor: "SaaS founders, service platforms, and multi-user portals.",

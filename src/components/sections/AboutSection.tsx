@@ -1,6 +1,11 @@
 import { company } from "@/data/company";
 
-export function AboutSection() {
+interface AboutSectionProps {
+  headingAs?: "h1" | "h2";
+}
+
+export function AboutSection({ headingAs = "h2" }: AboutSectionProps = {}) {
+  const Heading = headingAs;
   return (
     <section
       id="about"
@@ -11,9 +16,9 @@ export function AboutSection() {
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
             About {company.name}
           </p>
-          <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          <Heading className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
             {company.aboutHeadline}
-          </h2>
+          </Heading>
           <p className="mt-6 text-base leading-relaxed text-ink-muted sm:text-lg">
             {company.aboutSummary}
           </p>

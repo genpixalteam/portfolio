@@ -4,6 +4,9 @@ import { company } from "@/data/company";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: `Terms and Conditions for ${company.legalName}.`,
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {

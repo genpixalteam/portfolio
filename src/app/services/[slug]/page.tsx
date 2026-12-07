@@ -6,6 +6,9 @@ import { getServiceBySlug, services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl, SITE_URL } from "@/config/site";
+import { company } from "@/data/company";
 
 const serviceProjectMap: Record<string, string[]> = {
   "website-development": ["krishiva-innovatives", "kpj-travels", "osla-agency"],
@@ -33,6 +36,14 @@ export async function generateMetadata({
   return {
     title: service.title,
     description: service.summary,
+    alternates: {
+      canonical: `/services/${service.slug}`,
+    },
+    openGraph: {
+      title: `${service.title} | ${company.name}`,
+      description: service.summary,
+      url: `/services/${service.slug}`,
+    },
   };
 }
 
@@ -53,6 +64,38 @@ export default async function ServiceDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+            { "@type": "ListItem", position: 2, name: "Services", item: absoluteUrl("/services") },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: service.title,
+              item: absoluteUrl(`/services/${service.slug}`),
+            },
+          ],
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: service.title,
+          description: service.summary,
+          serviceType: service.title,
+          url: absoluteUrl(`/services/${service.slug}`),
+          provider: {
+            "@type": "ProfessionalService",
+            name: company.legalName,
+            url: SITE_URL,
+          },
+          areaServed: "Worldwide",
+        }}
+      />
       <section className="border-b border-border bg-surface bg-architectural-grid py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
@@ -78,7 +121,7 @@ export default async function ServiceDetailPage({
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href="/contact"
+              href={`/contact?service=${service.slug}`}
               className="inline-flex items-center gap-2 rounded-sm bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
             >
               Request Scope &amp; Estimate

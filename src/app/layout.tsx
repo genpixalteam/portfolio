@@ -3,7 +3,9 @@ import { Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SITE_URL, absoluteUrl } from "@/config/site";
 import { company } from "@/data/company";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -17,11 +19,8 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://genpixel.example";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${company.name} — Software Engineering & Web Development Studio`,
     template: `%s | ${company.name}`,
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
     title: `${company.name} — Software Engineering & Web Development Studio`,
     description: company.heroDescription,
     type: "website",
-    url: siteUrl,
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
@@ -51,18 +50,17 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface text-ink">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              name: company.legalName,
-              description: company.heroDescription,
-              url: siteUrl,
-              email: company.contact.email,
-              areaServed: "Worldwide",
-            }),
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            name: company.legalName,
+            description: company.heroDescription,
+            url: SITE_URL,
+            logo: absoluteUrl("/brand/genpixel-mark.svg"),
+            email: company.contact.email,
+            telephone: company.contact.phones[0],
+            areaServed: "Worldwide",
           }}
         />
         <a

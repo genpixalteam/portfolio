@@ -114,7 +114,7 @@ export function ServicesSection() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  aria-controls={`service-panel-${activeService.slug}`}
+                  aria-controls="service-detail-panel"
                   onClick={() => setActiveIndex(idx)}
                   onKeyDown={(e) => {
                     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
@@ -167,7 +167,7 @@ export function ServicesSection() {
           </div>
 
           <div
-            id={`service-panel-${activeService.slug}`}
+            id="service-detail-panel"
             role="tabpanel"
             aria-labelledby={`service-tab-${activeService.slug}`}
             className="flex flex-col justify-between border border-border bg-surface-elevated p-10 lg:col-span-7"
@@ -225,7 +225,7 @@ export function ServicesSection() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/contact"
+                href={`/contact?service=${activeService.slug}`}
                 className="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
               >
                 Discuss a project &rarr;

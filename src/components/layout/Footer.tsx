@@ -59,7 +59,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-ink-on-dark/80 transition-colors hover:text-ink-on-dark"
+                    className="inline-block py-1 text-ink-on-dark/80 transition-colors hover:text-ink-on-dark"
                   >
                     {item.label}
                   </Link>
@@ -77,7 +77,7 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="text-ink-on-dark/80 transition-colors hover:text-ink-on-dark"
+                    className="inline-block py-1 text-ink-on-dark/80 transition-colors hover:text-ink-on-dark"
                   >
                     {service.title}
                   </Link>

@@ -4,16 +4,37 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { services } from "@/data/services";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
     "Website development, custom web applications, software engineering, UI/UX design, e-commerce, SEO services, and ongoing technical support.",
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: "Services | GenPixel",
+    description:
+      "Website development, custom web applications, software engineering, UI/UX design, e-commerce, SEO services, and ongoing technical support.",
+    url: "/services",
+  },
 };
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+            { "@type": "ListItem", position: 2, name: "Services", item: absoluteUrl("/services") },
+          ],
+        }}
+      />
       <section className="border-b border-border bg-surface bg-architectural-grid py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <div className="lg:col-span-7">

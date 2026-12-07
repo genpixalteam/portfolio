@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { FeaturedWorkSection } from "@/components/sections/FeaturedWorkSection";
@@ -7,6 +8,12 @@ import { TechStackSection } from "@/components/sections/TechStackSection";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   return (

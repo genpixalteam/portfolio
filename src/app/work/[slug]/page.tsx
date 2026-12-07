@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Info } from "lucide-react";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl, SITE_URL } from "@/config/site";
+import { company } from "@/data/company";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -22,6 +25,24 @@ export async function generateMetadata({
   return {
     title: project.name,
     description: project.shortDescription,
+    alternates: {
+      canonical: `/work/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.name} | ${company.name}`,
+      description: project.shortDescription,
+      url: `/work/${project.slug}`,
+      ...(project.screenshots.desktop
+        ? {
+            images: [
+              {
+                url: project.screenshots.desktop,
+                alt: `${project.name} preview`,
+              },
+            ],
+          }
+        : {}),
+    },
   };
 }
 
@@ -44,6 +65,41 @@ export default async function CaseStudyPage({
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+            { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/work") },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: project.name,
+              item: absoluteUrl(`/work/${project.slug}`),
+            },
+          ],
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.name,
+          description: project.shortDescription,
+          url: absoluteUrl(`/work/${project.slug}`),
+          ...(project.screenshots.desktop
+            ? { image: absoluteUrl(project.screenshots.desktop) }
+            : {}),
+          creator: {
+            "@type": "Organization",
+            name: company.legalName,
+            url: SITE_URL,
+          },
+          genre: project.category,
+          keywords: project.technologies.join(", "),
+        }}
+      />
       <article className="border-b border-border bg-surface">
         <header className="border-b border-border bg-architectural-grid py-16 lg:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

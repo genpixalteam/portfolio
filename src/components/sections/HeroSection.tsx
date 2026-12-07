@@ -10,7 +10,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { company } from "@/data/company";
 import { useDeviceCapability } from "@/hooks/useDeviceCapability";
 import { SceneCanvas } from "@/components/three/SceneCanvas";
-import { TypewriterText } from "@/components/ui/TypewriterText";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -140,14 +139,8 @@ export function HeroSection() {
             {company.name} &mdash; Software &amp; Web Engineering
           </p>
 
-          <h1
-            aria-label={company.tagline}
-            className="mt-5 text-3xl font-semibold leading-[1.08] tracking-tight text-ink sm:mt-7 sm:text-5xl lg:text-6xl"
-          >
-            <TypewriterText
-              phrases={[company.tagline, company.altTagline]}
-              reducedMotion={reducedMotion}
-            />
+          <h1 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-tight text-ink sm:mt-7 sm:text-5xl lg:text-6xl">
+            {company.tagline}
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -187,9 +180,9 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Interactive 3D Composition Column */}
+        {/* Interactive 3D Composition Column (Desktop & Tablet) / Architectural Preview (Mobile) */}
         <div className="relative h-[300px] w-full sm:h-[420px] lg:col-span-6 lg:h-[560px]">
-          {!ready ? (
+          {!ready || tier === "mobile" ? (
             <HeroFallback />
           ) : (
             <SceneCanvas

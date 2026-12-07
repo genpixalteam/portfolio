@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/config/site";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://genpixel.example";
-
   const staticRoutes = [
     "",
     "/services",
@@ -14,18 +13,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
   ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date("2026-12-04"),
+    url: `${SITE_URL}${route}`,
+    lastModified: new Date("2026-12-07"),
   }));
 
   const serviceRoutes = services.map((service) => ({
-    url: `${baseUrl}/services/${service.slug}`,
-    lastModified: new Date("2026-12-04"),
+    url: `${SITE_URL}/services/${service.slug}`,
+    lastModified: new Date("2026-12-07"),
   }));
 
   const projectRoutes = projects.map((project) => ({
-    url: `${baseUrl}/work/${project.slug}`,
-    lastModified: new Date("2026-12-04"),
+    url: `${SITE_URL}/work/${project.slug}`,
+    lastModified: new Date("2026-12-07"),
   }));
 
   return [...staticRoutes, ...serviceRoutes, ...projectRoutes];

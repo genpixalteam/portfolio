@@ -94,7 +94,8 @@ export function TechStackSection() {
             return (
               <div
                 key={group.id}
-                className={`border p-6 transition-colors ${
+                onClick={() => setSelectedLayer(group.id)}
+                className={`cursor-pointer border p-6 transition-colors ${
                   isHighlighted
                     ? "border-accent bg-surface ring-1 ring-inset ring-accent/35"
                     : "border-border bg-surface-elevated"

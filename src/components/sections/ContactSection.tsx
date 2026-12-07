@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   CheckCircle2,
@@ -16,17 +17,32 @@ import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { type FormErrors, inquirySchema } from "@/lib/contact-schema";
 
-export function ContactSection() {
+interface ContactSectionProps {
+  headingAs?: "h1" | "h2";
+}
+
+function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
+  const Heading = headingAs;
+  const searchParams = useSearchParams();
+  const serviceParam = searchParams.get("service");
+  const matchedService = services.find((s) => s.slug === serviceParam)?.title;
+
   const [formState, setFormState] = useState({
     fullName: "",
     workEmail: "",
     companyName: "",
-    serviceRequired: services[0]?.title ?? "",
+    serviceRequired: matchedService ?? services[0]?.title ?? "",
     budgetRange: "",
     timeline: "",
     projectDescription: "",
     websiteTrap: "",
   });
+
+  const [prevMatchedService, setPrevMatchedService] = useState(matchedService);
+  if (matchedService && matchedService !== prevMatchedService) {
+    setPrevMatchedService(matchedService);
+    setFormState((s) => ({ ...s, serviceRequired: matchedService }));
+  }
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<
@@ -156,9 +172,9 @@ export function ContactSection() {
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
             Start a Project
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <Heading className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Have a project in mind? Let&apos;s build it.
-          </h2>
+          </Heading>
           <p className="mt-4 text-base leading-relaxed text-ink-muted">
             Tell us about your business, your requirements, and what you&apos;re
             looking to build. Let&apos;s explore how we can turn your idea into
@@ -275,7 +291,7 @@ export function ContactSection() {
                   }
                   aria-invalid={Boolean(errors.fullName)}
                   aria-describedby={errors.fullName?.[0] ? "fullName-error" : undefined}
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
                   placeholder="Alex Morgan"
                 />
                 {errors.fullName?.[0] && (
@@ -303,7 +319,7 @@ export function ContactSection() {
                   }
                   aria-invalid={Boolean(errors.workEmail)}
                   aria-describedby={errors.workEmail?.[0] ? "workEmail-error" : undefined}
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
                   placeholder="alex@company.com"
                 />
                 {errors.workEmail?.[0] && (
@@ -332,7 +348,7 @@ export function ContactSection() {
                   }
                   aria-invalid={Boolean(errors.companyName)}
                   aria-describedby={errors.companyName?.[0] ? "companyName-error" : undefined}
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
                   placeholder="Acme Operations Ltd."
                 />
                 {errors.companyName?.[0] && (
@@ -359,7 +375,7 @@ export function ContactSection() {
                       serviceRequired: e.target.value,
                     }))
                   }
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
                 >
                   {services.map((service) => (
                     <option key={service.slug} value={service.title}>
@@ -385,7 +401,7 @@ export function ContactSection() {
                   onChange={(e) =>
                     setFormState((s) => ({ ...s, budgetRange: e.target.value }))
                   }
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
                 >
                   <option value="">Not sure yet</option>
                   <option value="Under $2,500">Under $2,500</option>
@@ -409,7 +425,7 @@ export function ContactSection() {
                   onChange={(e) =>
                     setFormState((s) => ({ ...s, timeline: e.target.value }))
                   }
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
                 >
                   <option value="">Flexible</option>
                   <option value="ASAP (2–4 weeks)">ASAP (2–4 weeks)</option>
@@ -495,5 +511,13 @@ export function ContactSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+export function ContactSection(props: ContactSectionProps) {
+  return (
+    <Suspense fallback={null}>
+      <ContactSectionInner {...props} />
+    </Suspense>
   );
 }
