@@ -1,17 +1,5 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
-
-const inquirySchema = z.object({
-  fullName: z.string().trim().min(2, "Please enter your full name."),
-  workEmail: z.string().trim().email("Please enter a valid work email address."),
-  companyName: z.string().trim().min(1, "Please enter your company or business name."),
-  serviceRequired: z.string().trim().min(1, "Please select a service."),
-  projectDescription: z
-    .string()
-    .trim()
-    .min(15, "Please describe your project requirements (at least 15 characters)."),
-  websiteTrap: z.string().optional(),
-});
+import { inquirySchema } from "@/lib/contact-schema";
 
 export async function POST(request: Request) {
   try {

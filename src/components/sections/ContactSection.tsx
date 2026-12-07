@@ -1,17 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Info, Loader2, Send } from "lucide-react";
+import { GOOGLE_SCRIPT_URL, isGoogleScriptConfigured } from "@/config/leads";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
-
-interface FormErrors {
-  fullName?: string[];
-  workEmail?: string[];
-  companyName?: string[];
-  serviceRequired?: string[];
-  projectDescription?: string[];
-}
+import { type FormErrors, inquirySchema } from "@/lib/contact-schema";
 
 export function ContactSection() {
   const [formState, setFormState] = useState({
@@ -28,37 +22,92 @@ export function ContactSection() {
     "idle" | "submitting" | "success" | "unconfigured" | "error"
   >("idle");
   const [statusMessage, setStatusMessage] = useState("");
+  const isSubmittingRef = useRef(false);
+  const formLoadedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // Prevent duplicate submissions from rapid repeated clicks
+    if (isSubmittingRef.current) {
+      return;
+    }
+
     setErrors({});
-    setStatus("submitting");
     setStatusMessage("");
 
+    // Client-side Zod validation (mirrors original API validation rules)
+    const parsed = inquirySchema.safeParse(formState);
+    if (!parsed.success) {
+      setStatus("error");
+      setErrors(parsed.error.flatten().fieldErrors);
+      setStatusMessage("Please check the highlighted fields.");
+      return;
+    }
+
+    // Honeypot & minimum interaction time spam check
+    if (
+      parsed.data.websiteTrap ||
+      (formLoadedAtRef.current > 0 && Date.now() - formLoadedAtRef.current < 1500)
+    ) {
+      setStatus("error");
+      setStatusMessage("Invalid submission. Please try again.");
+      return;
+    }
+
+    if (!isGoogleScriptConfigured()) {
+      setStatus("unconfigured");
+      setStatusMessage(
+        "Form validation succeeded, but Google Sheets integration is not configured yet. Set NEXT_PUBLIC_GOOGLE_SCRIPT_URL in your environment variables (see GOOGLE_SHEETS_SETUP.md)."
+      );
+      return;
+    }
+
+    isSubmittingRef.current = true;
+    setStatus("submitting");
+
+    const submissionId =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
     try {
-      const response = await fetch("/api/contact", {
+      // Use text/plain to avoid a CORS preflight OPTIONS request, which Google Apps Script does not support.
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formState),
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          ...parsed.data,
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+          submissionId,
+        }),
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as {
+        ok?: boolean;
+        message?: string;
+        errors?: FormErrors;
+      };
 
-      if (response.status === 501 && data.backendConfigured === false) {
-        setStatus("unconfigured");
-        setStatusMessage(data.message);
-        return;
-      }
-
-      if (!response.ok) {
+      if (!response.ok || !data?.ok) {
         setStatus("error");
-        setErrors(data.errors ?? {});
-        setStatusMessage(data.message ?? "Please review the form fields.");
+        if (data?.errors) {
+          setErrors(data.errors);
+        }
+        setStatusMessage(
+          data?.message ?? "Unable to submit your inquiry. Please try again."
+        );
         return;
       }
 
       setStatus("success");
-      setStatusMessage(data.message);
+      setStatusMessage(
+        data.message ?? "Inquiry received. We will respond within one business day."
+      );
       setFormState({
         fullName: "",
         workEmail: "",
@@ -67,9 +116,14 @@ export function ContactSection() {
         projectDescription: "",
         websiteTrap: "",
       });
+      formLoadedAtRef.current = Date.now();
     } catch {
       setStatus("error");
-      setStatusMessage("Network error while validating your inquiry.");
+      setStatusMessage(
+        "Network error while submitting your inquiry. Please check your connection and try again."
+      );
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 
@@ -315,7 +369,7 @@ export function ContactSection() {
               {status === "submitting" ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Validating...
+                  Sending...
                 </>
               ) : (
                 <>
