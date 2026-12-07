@@ -1,6 +1,7 @@
 "use client";
 
 import * as THREE from "three";
+import type { ViewportTier } from "@/hooks/useDeviceCapability";
 
 export type UITextureVariant = "browser" | "dashboard" | "mobile" | "wireframe";
 
@@ -29,19 +30,28 @@ function drawRoundedRect(
  * Generates high-resolution (2K) dark-mode-native CanvasTextures
  * for realistic software interfaces inside 3D hardware mockups.
  */
-export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture {
+export function createUITexture(
+  variant: UITextureVariant,
+  tier: ViewportTier = "desktop"
+): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   const isMobile = variant === "mobile";
-  canvas.width = isMobile ? 1024 : 2048;
-  canvas.height = isMobile ? 2048 : 1280;
+  const baseWidth = isMobile ? 1024 : 2048;
+  const baseHeight = isMobile ? 2048 : 1280;
+  const scale = tier === "desktop" ? 1 : 0.75;
+
+  canvas.width = Math.round(baseWidth * scale);
+  canvas.height = Math.round(baseHeight * scale);
 
   const ctx = canvas.getContext("2d");
   if (!ctx) {
     return new THREE.CanvasTexture(canvas);
   }
 
-  const w = canvas.width;
-  const h = canvas.height;
+  ctx.scale(scale, scale);
+
+  const w = baseWidth;
+  const h = baseHeight;
   const sans = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
@@ -137,83 +147,83 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
 
     // App Header
     ctx.fillStyle = "#141916";
-    ctx.font = `700 32px ${sans}`;
-    ctx.fillText("Genpixel", 112, 162);
+    ctx.font = `700 40px ${sans}`;
+    ctx.fillText("GenPixel", 112, 166);
 
-    ctx.fillStyle = "#57605A";
-    ctx.font = `500 23px ${sans}`;
-    ctx.fillText("Overview", 580, 160);
-    ctx.fillText("Deployments", 740, 160);
-    ctx.fillText("Architecture", 940, 160);
+    ctx.fillStyle = "#3D4540";
+    ctx.font = `600 28px ${sans}`;
+    ctx.fillText("Overview", 540, 164);
+    ctx.fillText("Deployments", 730, 164);
+    ctx.fillText("Architecture", 970, 164);
 
-    drawRoundedRect(ctx, w - 320, 124, 208, 52, 6);
+    drawRoundedRect(ctx, w - 340, 120, 228, 58, 8);
     ctx.fillStyle = "#059669";
     ctx.fill();
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = `600 21px ${sans}`;
-    ctx.fillText("New Release", w - 278, 158);
+    ctx.font = `600 26px ${sans}`;
+    ctx.fillText("New Release", w - 302, 158);
 
     // Main Headline
-    ctx.fillStyle = "#059669";
-    ctx.font = `600 20px ${mono}`;
-    ctx.fillText("PRODUCTION PLATFORM", 112, 266);
+    ctx.fillStyle = "#047857";
+    ctx.font = `700 24px ${mono}`;
+    ctx.fillText("PRODUCTION PLATFORM", 112, 264);
 
     ctx.fillStyle = "#141916";
-    ctx.font = `700 68px ${sans}`;
-    ctx.fillText("Unified Web & Cloud", 112, 352);
-    ctx.fillText("Operations Console.", 112, 432);
+    ctx.font = `700 80px ${sans}`;
+    ctx.fillText("Unified Web & Cloud", 112, 354);
+    ctx.fillText("Operations Console.", 112, 444);
 
-    ctx.fillStyle = "#57605A";
-    ctx.font = `400 26px ${sans}`;
-    ctx.fillText("Real-time telemetry, role-based client portals, and", 112, 498);
-    ctx.fillText("automated API workflows built for engineering teams.", 112, 538);
+    ctx.fillStyle = "#3D4540";
+    ctx.font = `500 32px ${sans}`;
+    ctx.fillText("Real-time telemetry, client portals, and", 112, 514);
+    ctx.fillText("automated APIs for engineering teams.", 112, 558);
 
     // Action Buttons
-    drawRoundedRect(ctx, 112, 594, 240, 62, 6);
+    drawRoundedRect(ctx, 112, 608, 260, 68, 8);
     ctx.fillStyle = "#141916";
     ctx.fill();
     ctx.fillStyle = "#FCFBF8";
-    ctx.font = `600 22px ${sans}`;
-    ctx.fillText("View Analytics", 156, 633);
+    ctx.font = `600 26px ${sans}`;
+    ctx.fillText("View Analytics", 150, 651);
 
-    drawRoundedRect(ctx, 376, 594, 224, 62, 6);
-    ctx.strokeStyle = "#DFDCD4";
-    ctx.lineWidth = 2;
+    drawRoundedRect(ctx, 396, 608, 220, 68, 8);
+    ctx.strokeStyle = "#C8C4BA";
+    ctx.lineWidth = 3;
     ctx.stroke();
     ctx.fillStyle = "#141916";
-    ctx.fillText("API Docs", 440, 633);
+    ctx.fillText("API Docs", 452, 651);
 
     // Right Telemetry Card (Deep Forest Contrast)
     drawRoundedRect(ctx, 1120, 236, 816, 468, 12);
     ctx.fillStyle = "#101512";
     ctx.fill();
     ctx.strokeStyle = "#242E28";
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 3;
     ctx.stroke();
 
-    ctx.fillStyle = "#10B981";
-    ctx.font = `600 19px ${mono}`;
-    ctx.fillText("● ALL SYSTEMS OPERATIONAL", 1172, 294);
+    ctx.fillStyle = "#34D399";
+    ctx.font = `700 24px ${mono}`;
+    ctx.fillText("● ALL SYSTEMS OPERATIONAL", 1172, 298);
 
-    ctx.fillStyle = "#F4F6F4";
-    ctx.font = `700 44px ${sans}`;
-    ctx.fillText("99.98% Uptime", 1172, 360);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `700 56px ${sans}`;
+    ctx.fillText("99.98% Uptime", 1172, 372);
 
-    ctx.fillStyle = "#9CA8A0";
-    ctx.font = `400 21px ${mono}`;
-    ctx.fillText("p95 Latency: 24ms  |  Edge Nodes: 38", 1172, 404);
+    ctx.fillStyle = "#B8C4BC";
+    ctx.font = `500 25px ${mono}`;
+    ctx.fillText("p95: 24ms  |  38 Edge Nodes", 1172, 422);
 
     // Sparkline Chart
     const spark = [72, 98, 86, 124, 112, 152, 144, 182, 168, 198, 188, 214];
     spark.forEach((val, idx) => {
       const bx = 1172 + idx * 60;
-      ctx.fillStyle = idx >= 9 ? "#059669" : "#242E28";
+      ctx.fillStyle = idx >= 9 ? "#10B981" : "#242E28";
       ctx.fillRect(bx, 664 - val, 38, val);
     });
 
     // Bottom 3 Metric Modules
     const cards = [
-      { code: "01", title: "Web Applications", metric: "14.8k active" },
+      { code: "01", title: "Web Apps", metric: "14.8k active" },
       { code: "02", title: "API Gateway", metric: "2.4M req/day" },
       { code: "03", title: "Cloud Delivery", metric: "Zero downtime" },
     ];
@@ -222,27 +232,27 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
       drawRoundedRect(ctx, cx, 780, 584, 380, 10);
       ctx.fillStyle = "#F5F3EE";
       ctx.fill();
-      ctx.strokeStyle = "#DFDCD4";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#D4D0C7";
+      ctx.lineWidth = 3;
       ctx.stroke();
 
-      ctx.fillStyle = "#059669";
-      ctx.font = `600 20px ${mono}`;
-      ctx.fillText(card.code, cx + 40, 848);
+      ctx.fillStyle = "#047857";
+      ctx.font = `700 26px ${mono}`;
+      ctx.fillText(card.code, cx + 40, 850);
 
       ctx.fillStyle = "#141916";
-      ctx.font = `600 34px ${sans}`;
-      ctx.fillText(card.title, cx + 40, 910);
+      ctx.font = `700 42px ${sans}`;
+      ctx.fillText(card.title, cx + 40, 916);
 
-      ctx.fillStyle = "#57605A";
-      ctx.font = `500 26px ${mono}`;
-      ctx.fillText(card.metric, cx + 40, 968);
+      ctx.fillStyle = "#3D4540";
+      ctx.font = `600 32px ${mono}`;
+      ctx.fillText(card.metric, cx + 40, 978);
 
-      ctx.fillStyle = "#DFDCD4";
-      ctx.fillRect(cx + 40, 1020, 504, 2);
+      ctx.fillStyle = "#D4D0C7";
+      ctx.fillRect(cx + 40, 1024, 504, 3);
 
       ctx.fillStyle = "#141916";
-      ctx.font = `500 20px ${mono}`;
+      ctx.font = `600 24px ${mono}`;
       ctx.fillText("INSPECT MODULE →", cx + 40, 1094);
     });
   } else if (variant === "dashboard") {
@@ -253,7 +263,7 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
     ctx.fillStyle = "#16171B";
     ctx.fillRect(0, 0, 400, h);
     ctx.fillStyle = "#26282E";
-    ctx.fillRect(399, 0, 2, h);
+    ctx.fillRect(399, 0, 3, h);
 
     ctx.fillStyle = "#10B981";
     ctx.beginPath();
@@ -265,181 +275,184 @@ export function createUITexture(variant: UITextureVariant): THREE.CanvasTexture 
     ctx.lineTo(46, 62);
     ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = "#F4F3EE";
-    ctx.font = `700 28px ${sans}`;
-    ctx.fillText("Genpixel OS", 100, 83);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `700 34px ${sans}`;
+    ctx.fillText("GenPixel OS", 102, 85);
 
     const navItems = ["Overview", "Deployments", "API Gateway", "Analytics", "Security"];
     navItems.forEach((item, idx) => {
-      const ny = 168 + idx * 80;
+      const ny = 176 + idx * 88;
       if (idx === 0) {
-        drawRoundedRect(ctx, 32, ny - 38, 336, 58, 6);
-        ctx.fillStyle = "rgba(5, 150, 105, 0.18)";
+        drawRoundedRect(ctx, 28, ny - 44, 344, 68, 8);
+        ctx.fillStyle = "rgba(5, 150, 105, 0.24)";
         ctx.fill();
       }
-      ctx.fillStyle = idx === 0 ? "#F4F3EE" : "#9A9990";
-      ctx.font = `500 24px ${sans}`;
-      ctx.fillText(item, 56, ny);
+      ctx.fillStyle = idx === 0 ? "#FFFFFF" : "#B4B6B0";
+      ctx.font = `600 30px ${sans}`;
+      ctx.fillText(item, 52, ny);
     });
 
-    ctx.fillStyle = "#F4F3EE";
-    ctx.font = `600 40px ${sans}`;
-    ctx.fillText("Operations Telemetry", 468, 92);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `700 48px ${sans}`;
+    ctx.fillText("Operations Telemetry", 468, 96);
 
-    drawRoundedRect(ctx, w - 260, 52, 180, 46, 23);
-    ctx.fillStyle = "rgba(74, 222, 128, 0.14)";
+    drawRoundedRect(ctx, w - 300, 48, 224, 56, 28);
+    ctx.fillStyle = "rgba(74, 222, 128, 0.18)";
     ctx.fill();
     ctx.fillStyle = "#4ADE80";
-    ctx.font = `600 20px ${mono}`;
-    ctx.fillText("● LIVE SYNC", w - 234, 82);
+    ctx.font = `700 26px ${mono}`;
+    ctx.fillText("● LIVE SYNC", w - 274, 85);
 
     const kpis = [
       { label: "ACTIVE SESSIONS", value: "14,820", delta: "+18.4%" },
-      { label: "API THROUGHPUT", value: "2.4M / day", delta: "99.98%" },
-      { label: "AVG LATENCY", value: "38 ms", delta: "-12ms" },
+      { label: "API THROUGHPUT", value: "2.4M/day", delta: "99.98%" },
+      { label: "AVG LATENCY", value: "38 ms", delta: "-12 ms" },
     ];
     kpis.forEach((kpi, idx) => {
       const kx = 468 + idx * 504;
-      drawRoundedRect(ctx, kx, 152, 472, 200, 8);
+      drawRoundedRect(ctx, kx, 152, 472, 210, 10);
       ctx.fillStyle = "#17181C";
       ctx.fill();
-      ctx.strokeStyle = "#26282E";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#2E3138";
+      ctx.lineWidth = 3;
       ctx.stroke();
 
-      ctx.fillStyle = "#9A9990";
-      ctx.font = `600 18px ${mono}`;
+      ctx.fillStyle = "#B4B6B0";
+      ctx.font = `600 24px ${mono}`;
       ctx.fillText(kpi.label, kx + 32, 206);
 
-      ctx.fillStyle = "#F4F3EE";
-      ctx.font = `700 48px ${sans}`;
-      ctx.fillText(kpi.value, kx + 32, 276);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `700 58px ${sans}`;
+      ctx.fillText(kpi.value, kx + 32, 282);
 
-      ctx.fillStyle = "#059669";
-      ctx.font = `600 22px ${mono}`;
-      ctx.fillText(kpi.delta, kx + 32, 322);
+      ctx.fillStyle = "#34D399";
+      ctx.font = `700 28px ${mono}`;
+      ctx.fillText(kpi.delta, kx + 32, 332);
     });
 
-    drawRoundedRect(ctx, 468, 392, 1488, 500, 8);
+    drawRoundedRect(ctx, 468, 398, 1488, 494, 10);
     ctx.fillStyle = "#17181C";
     ctx.fill();
-    ctx.strokeStyle = "#26282E";
+    ctx.strokeStyle = "#2E3138";
     ctx.stroke();
 
-    ctx.fillStyle = "#F4F3EE";
-    ctx.font = `600 26px ${sans}`;
-    ctx.fillText("Request Volume & Build Performance", 508, 448);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `700 34px ${sans}`;
+    ctx.fillText("Request Volume & Build Performance", 508, 458);
 
     const bars = [140, 190, 165, 240, 215, 290, 260, 320, 285, 345, 315, 360];
     bars.forEach((bh, idx) => {
       const bx = 520 + idx * 116;
-      ctx.fillStyle = idx >= 10 ? "#059669" : "#2D2F36";
+      ctx.fillStyle = idx >= 10 ? "#10B981" : "#343740";
       ctx.fillRect(bx, 836 - bh, 64, bh);
     });
 
-    drawRoundedRect(ctx, 468, 932, 1488, 280, 8);
+    drawRoundedRect(ctx, 468, 932, 1488, 280, 10);
     ctx.fillStyle = "#17181C";
     ctx.fill();
-    ctx.strokeStyle = "#26282E";
+    ctx.strokeStyle = "#2E3138";
     ctx.stroke();
 
     const rows = [
-      ["v2.4.1 — Production Release", "Main Web App", "2m ago", "Healthy"],
-      ["API Gateway — Schema Sync", "Core Services", "18m ago", "Healthy"],
+      ["v2.4.1 — Production Release", "Main App", "2m ago", "Healthy"],
+      ["API Gateway — Schema Sync", "Core API", "18m ago", "Healthy"],
       ["Checkout Worker — Queue", "Commerce", "1h ago", "Healthy"],
     ];
     rows.forEach((row, r) => {
-      const ry = 1004 + r * 74;
-      ctx.fillStyle = "#F4F3EE";
-      ctx.font = `500 24px ${sans}`;
+      const ry = 1008 + r * 76;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `600 30px ${sans}`;
       ctx.fillText(row[0], 508, ry);
-      ctx.fillStyle = "#9A9990";
-      ctx.fillText(row[1], 1050, ry);
-      ctx.font = `400 22px ${mono}`;
-      ctx.fillText(row[2], 1430, ry);
+      ctx.fillStyle = "#B4B6B0";
+      ctx.fillText(row[1], 1060, ry);
+      ctx.font = `500 28px ${mono}`;
+      ctx.fillText(row[2], 1410, ry);
       ctx.fillStyle = "#4ADE80";
-      ctx.fillText(row[3], 1710, ry);
+      ctx.font = `700 28px ${mono}`;
+      ctx.fillText(row[3], 1690, ry);
     });
   } else {
     // Dark-Mode Mobile Client App (1024 x 2048)
     ctx.fillStyle = "#0E0F12";
     ctx.fillRect(0, 0, w, h);
 
-    ctx.fillStyle = "#F4F3EE";
-    ctx.font = `600 32px ${sans}`;
-    ctx.fillText("9:41", 76, 92);
-    ctx.font = `600 26px ${mono}`;
-    ctx.fillText("5G  100%", w - 216, 92);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `700 40px ${sans}`;
+    ctx.fillText("9:41", 76, 98);
+    ctx.font = `700 32px ${mono}`;
+    ctx.fillText("5G 100%", w - 246, 98);
 
-    ctx.fillStyle = "#059669";
-    ctx.font = `600 24px ${mono}`;
-    ctx.fillText("GENPIXEL CLIENT HUB", 76, 212);
-    ctx.fillStyle = "#F4F3EE";
-    ctx.font = `700 64px ${sans}`;
-    ctx.fillText("Project Status", 76, 288);
+    ctx.fillStyle = "#34D399";
+    ctx.font = `700 32px ${mono}`;
+    ctx.fillText("GENPIXEL HUB", 76, 212);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `700 76px ${sans}`;
+    ctx.fillText("Project Status", 76, 298);
 
-    drawRoundedRect(ctx, 76, 352, w - 152, 460, 26);
+    drawRoundedRect(ctx, 76, 360, w - 152, 464, 26);
     ctx.fillStyle = "#17181D";
     ctx.fill();
-    ctx.strokeStyle = "#2A2C34";
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#323540";
+    ctx.lineWidth = 4;
     ctx.stroke();
 
-    ctx.fillStyle = "#059669";
-    ctx.font = `600 24px ${mono}`;
-    ctx.fillText("SPRINT 04 — ACTIVE", 128, 430);
+    ctx.fillStyle = "#34D399";
+    ctx.font = `700 30px ${mono}`;
+    ctx.fillText("SPRINT 04 — ACTIVE", 124, 438);
 
-    ctx.fillStyle = "#F4F3EE";
-    ctx.font = `700 56px ${sans}`;
-    ctx.fillText("84% Complete", 128, 508);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `700 68px ${sans}`;
+    ctx.fillText("84% Complete", 124, 522);
 
-    ctx.fillStyle = "#9A9990";
-    ctx.font = `400 30px ${sans}`;
-    ctx.fillText("12 of 14 engineering milestones shipped", 128, 566);
+    ctx.fillStyle = "#C4C7CE";
+    ctx.font = `500 34px ${sans}`;
+    ctx.fillText("12 of 14 milestones shipped", 124, 582);
 
-    drawRoundedRect(ctx, 128, 632, w - 256, 24, 12);
+    drawRoundedRect(ctx, 124, 642, w - 248, 28, 14);
     ctx.fillStyle = "#262830";
     ctx.fill();
-    drawRoundedRect(ctx, 128, 632, (w - 256) * 0.84, 24, 12);
-    ctx.fillStyle = "#059669";
+    drawRoundedRect(ctx, 124, 642, (w - 248) * 0.84, 28, 14);
+    ctx.fillStyle = "#10B981";
     ctx.fill();
 
-    ctx.fillStyle = "#F4F3EE";
-    ctx.font = `500 24px ${mono}`;
-    ctx.fillText("NEXT: STAGING SIGN-OFF", 128, 738);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `600 30px ${mono}`;
+    ctx.fillText("NEXT: STAGING SIGN-OFF", 124, 748);
 
     const items = [
-      { title: "REST & Webhook APIs", status: "Deployed", time: "Today" },
-      { title: "Responsive Checkout", status: "In QA", time: "Yesterday" },
-      { title: "Auth & Role Guard", status: "Approved", time: "2d ago" },
-      { title: "Database Indexing", status: "Approved", time: "4d ago" },
+      { title: "REST & Webhooks", status: "Live", time: "Today" },
+      { title: "Checkout Flow", status: "In QA", time: "1d ago" },
+      { title: "Auth & Roles", status: "Done", time: "2d ago" },
+      { title: "DB Indexing", status: "Done", time: "4d ago" },
     ];
     items.forEach((item, idx) => {
-      const ly = 872 + idx * 246;
-      drawRoundedRect(ctx, 76, ly, w - 152, 210, 18);
+      const ly = 878 + idx * 244;
+      drawRoundedRect(ctx, 76, ly, w - 152, 208, 18);
       ctx.fillStyle = "#16171C";
       ctx.fill();
-      ctx.strokeStyle = "#262830";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#2E313B";
+      ctx.lineWidth = 4;
       ctx.stroke();
 
-      ctx.fillStyle = "#F4F3EE";
-      ctx.font = `600 36px ${sans}`;
-      ctx.fillText(item.title, 120, ly + 86);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `700 44px ${sans}`;
+      ctx.fillText(item.title, 120, ly + 88);
 
-      ctx.fillStyle = "#9A9990";
-      ctx.font = `400 26px ${mono}`;
-      ctx.fillText(item.time, 120, ly + 146);
+      ctx.fillStyle = "#B4B6B0";
+      ctx.font = `500 32px ${mono}`;
+      ctx.fillText(item.time, 120, ly + 150);
 
-      ctx.fillStyle = idx === 0 ? "#059669" : "#4ADE80";
-      ctx.font = `600 26px ${mono}`;
-      ctx.fillText(item.status, w - 284, ly + 146);
+      ctx.fillStyle = idx === 0 ? "#34D399" : "#4ADE80";
+      ctx.font = `700 32px ${mono}`;
+      ctx.fillText(item.status, w - 260, ly + 150);
     });
   }
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = tier === "desktop" ? 8 : 4;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
   texture.needsUpdate = true;
   return texture;
 }

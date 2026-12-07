@@ -34,12 +34,12 @@ export function TechStackSection() {
 
         {/* Interactive System Architecture Strip */}
         <div className="mt-12 border border-border bg-surface-elevated p-5 sm:p-8">
-          <div className="flex items-center justify-between border-b border-border pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
             <span className="font-mono text-xs uppercase tracking-widest text-ink-muted">
               System Architecture Flow
             </span>
             <span className="font-mono text-xs text-accent">
-              Interactive Layer Inspector
+              Select a layer
             </span>
           </div>
 

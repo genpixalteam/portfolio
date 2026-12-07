@@ -15,10 +15,8 @@ export default function PrivacyPage() {
       <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         Privacy Policy
       </h1>
-      <p className="mt-4 text-sm text-ink-muted">
-        Template Legal Notice &mdash; Review and adapt with your legal counsel
-        before production launch.
-      </p>
+      {/* Review and adapt with legal counsel before production launch. */}
+      <p className="mt-4 text-sm text-ink-muted">Last updated: December 2026</p>
 
       <div className="mt-10 space-y-8 border-t border-border pt-8 text-sm leading-relaxed text-ink-muted sm:text-base">
         <section>

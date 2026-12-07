@@ -34,7 +34,7 @@ export default function OpenGraphImage() {
             <polygon points="50,56 74,42 90,51 90,79 74,70 74,56" fill="#F4F6F4" />
           </svg>
           <span style={{ fontSize: "34px", fontWeight: 700, letterSpacing: "-0.02em" }}>
-            Genpixel
+            GenPixel
           </span>
         </div>
 
@@ -50,7 +50,6 @@ export default function OpenGraphImage() {
             {company.tagline}
           </div>
           <div style={{ fontSize: "26px", color: "#A1A098", maxWidth: "820px" }}>
-            Websites, Web Applications, E-Commerce, SEO &amp; UI/UX
             Websites, Web Applications, E-Commerce, SEO &amp; UI/UX
           </div>
         </div>

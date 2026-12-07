@@ -117,11 +117,17 @@ export function Footer() {
           <p>
             &copy; {currentYear} {company.legalName}. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="transition-colors hover:text-ink-on-dark">
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              href="/privacy"
+              className="inline-flex min-h-[44px] items-center py-2 transition-colors hover:text-ink-on-dark"
+            >
               Privacy Policy
             </Link>
-            <Link href="/terms" className="transition-colors hover:text-ink-on-dark">
+            <Link
+              href="/terms"
+              className="inline-flex min-h-[44px] items-center py-2 transition-colors hover:text-ink-on-dark"
+            >
               Terms &amp; Conditions
             </Link>
           </div>

@@ -13,10 +13,10 @@ export interface WhyChooseItem {
 export const company = {
   name: "GenPixel",
   legalName: "GenPixel Software Studio",
-  tagline: "Building Digital Experiences That Move Businesses Forward.",
-  altTagline: "We Design, Develop & Deliver Digital Solutions That Matter.",
+  tagline: "Engineering Reliable Web Platforms & Custom Software.",
+  altTagline: "We Design, Build & Maintain Software That Moves Your Business.",
   heroDescription:
-    "We help businesses turn ideas into powerful websites, custom software, and digital products through thoughtful design and reliable development.",
+    "We partner with businesses to design and build dependable websites, web applications, and custom software.",
   aboutHeadline: "Good Technology Starts With Understanding What Matters.",
   aboutSummary:
     "GenPixel is an independent team of software engineers and web developers partnering directly with businesses to design, engineer, and maintain reliable digital products.",
@@ -27,7 +27,7 @@ export const company = {
   ],
   location: "Remote-First Engineering Team",
   contact: {
-    email: "genpixal@gmail.com",
+    email: "genpixalteam@gmail.com",
     phone: "+91 8128464988 / +91 8866164138",
     phones: ["+91 8128464988", "+91 8866164138"],
     whatsappUrl: "",

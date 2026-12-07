@@ -60,9 +60,14 @@ export function ContactSection() {
     }
 
     if (!isGoogleScriptConfigured()) {
+      if (process.env.NODE_ENV !== "production") {
+        console.warn(
+          "ContactSection: NEXT_PUBLIC_GOOGLE_SCRIPT_URL is not configured (see GOOGLE_SHEETS_SETUP.md)."
+        );
+      }
       setStatus("unconfigured");
       setStatusMessage(
-        "Form validation succeeded, but Google Sheets integration is not configured yet. Set NEXT_PUBLIC_GOOGLE_SCRIPT_URL in your environment variables (see GOOGLE_SHEETS_SETUP.md)."
+        `The inquiry form is temporarily unavailable. Please email us directly at ${company.contact.email}.`
       );
       return;
     }
@@ -139,7 +144,7 @@ export function ContactSection() {
             Start a Project
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Have a Project in Mind? Let&apos;s Build It.
+            Have a project in mind? Let&apos;s build it.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink-muted">
             Tell us about your business, your requirements, and what you&apos;re
@@ -369,7 +374,7 @@ export function ContactSection() {
               {status === "submitting" ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Sending...
+                  Sending inquiry...
                 </>
               ) : (
                 <>

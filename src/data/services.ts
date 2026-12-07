@@ -18,9 +18,9 @@ export const services: ServiceCategory[] = [
     title: "Website Development",
     shortTitle: "Websites",
     summary:
-      "Fast, responsive, search-ready websites crafted to communicate credibility and convert visitors into inquiries.",
+      "Fast, responsive, search-ready websites built to establish credibility and convert visitors into inquiries.",
     businessBenefit:
-      "Establishes strong market positioning with fast load times, clear messaging, and effortless content updates.",
+      "Establishes strong market positioning with fast load times, clear messaging, and straightforward content updates.",
     idealFor: "Growing businesses, B2B firms, studios, and product launches.",
     offerings: [
       "Business Websites",
@@ -47,7 +47,7 @@ export const services: ServiceCategory[] = [
     summary:
       "Interactive, data-driven web applications, SaaS platforms, and customer portals engineered for daily operational reliability.",
     businessBenefit:
-      "Streamlines customer self-service, centralizes operations, and scales smoothly as your user base grows.",
+      "Streamlines customer self-service, centralizes operations, and scales reliably as your user base grows.",
     idealFor: "SaaS founders, service platforms, and multi-user portals.",
     offerings: [
       "Custom Web Applications",
@@ -88,7 +88,7 @@ export const services: ServiceCategory[] = [
       "System architecture & relational data modeling",
       "Automated background jobs & data sync",
       "Legacy system integration & migration",
-      "Comprehensive technical documentation",
+      "System and handover documentation",
     ],
     visualType: "architecture",
   },
@@ -126,7 +126,7 @@ export const services: ServiceCategory[] = [
     summary:
       "Custom online stores and headless commerce experiences with reliable checkout, inventory, and order workflows.",
     businessBenefit:
-      "Improves conversion rates with fast product browsing, frictionless checkout, and clean back-office order control.",
+      "Improves conversion rates with fast product browsing, streamlined checkout, and clean back-office order control.",
     idealFor: "D2C brands, B2B catalogs, and specialized retail businesses.",
     offerings: [
       "Online Stores",

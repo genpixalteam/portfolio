@@ -8,6 +8,7 @@ interface DeviceScreenProps {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  enableGlassSheen?: boolean;
 }
 
 /**
@@ -19,6 +20,7 @@ export function StudioMonitor({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  enableGlassSheen = true,
 }: DeviceScreenProps) {
   return (
     <group position={position} rotation={rotation} scale={scale}>
@@ -43,18 +45,20 @@ export function StudioMonitor({
           <meshBasicMaterial map={texture} />
         </mesh>
         {/* Subtle Glass Specular Reflection */}
-        <mesh position={[0, -0.01, 0.04]}>
-          <planeGeometry args={[2.96, 1.74]} />
-          <meshPhysicalMaterial
-            color="#ffffff"
-            transparent
-            opacity={0.045}
-            roughness={0.06}
-            metalness={0.05}
-            clearcoat={1}
-            clearcoatRoughness={0.08}
-          />
-        </mesh>
+        {enableGlassSheen && (
+          <mesh position={[0, -0.01, 0.04]}>
+            <planeGeometry args={[2.96, 1.74]} />
+            <meshPhysicalMaterial
+              color="#ffffff"
+              transparent
+              opacity={0.045}
+              roughness={0.06}
+              metalness={0.05}
+              clearcoat={1}
+              clearcoatRoughness={0.08}
+            />
+          </mesh>
+        )}
         {/* Top Webcam Lens */}
         <mesh position={[0, 0.9, 0.038]}>
           <circleGeometry args={[0.018, 16]} />
@@ -90,6 +94,7 @@ export function StudioLaptop({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  enableGlassSheen = true,
 }: DeviceScreenProps) {
   return (
     <group position={position} rotation={rotation} scale={scale}>
@@ -141,16 +146,18 @@ export function StudioLaptop({
             <planeGeometry args={[1.75, 1.07]} />
             <meshBasicMaterial map={texture} />
           </mesh>
-          <mesh position={[0, -0.01, 0.021]}>
-            <planeGeometry args={[1.75, 1.07]} />
-            <meshPhysicalMaterial
-              color="#ffffff"
-              transparent
-              opacity={0.045}
-              roughness={0.08}
-              clearcoat={1}
-            />
-          </mesh>
+          {enableGlassSheen && (
+            <mesh position={[0, -0.01, 0.021]}>
+              <planeGeometry args={[1.75, 1.07]} />
+              <meshPhysicalMaterial
+                color="#ffffff"
+                transparent
+                opacity={0.045}
+                roughness={0.08}
+                clearcoat={1}
+              />
+            </mesh>
+          )}
           {/* Camera Notch */}
           <mesh position={[0, 0.55, 0.02]}>
             <boxGeometry args={[0.16, 0.032, 0.004]} />
@@ -211,6 +218,7 @@ export function StudioPhone({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  enableGlassSheen = true,
 }: DeviceScreenProps) {
   return (
     <group position={position} rotation={rotation} scale={scale}>
@@ -233,16 +241,18 @@ export function StudioPhone({
         <meshBasicMaterial map={texture} />
       </mesh>
       {/* Glass Specular Sheen */}
-      <mesh position={[0, 0, 0.032]}>
-        <planeGeometry args={[0.64, 1.4]} />
-        <meshPhysicalMaterial
-          color="#ffffff"
-          transparent
-          opacity={0.045}
-          roughness={0.05}
-          clearcoat={1}
-        />
-      </mesh>
+      {enableGlassSheen && (
+        <mesh position={[0, 0, 0.032]}>
+          <planeGeometry args={[0.64, 1.4]} />
+          <meshPhysicalMaterial
+            color="#ffffff"
+            transparent
+            opacity={0.045}
+            roughness={0.05}
+            clearcoat={1}
+          />
+        </mesh>
+      )}
       {/* Dynamic Island Pill */}
       <RoundedBox
         args={[0.17, 0.038, 0.004]}

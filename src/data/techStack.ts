@@ -6,7 +6,7 @@ export interface TechCategory {
 }
 
 /**
- * Technologies actively used across Genpixel's delivered projects.
+ * Technologies actively used across GenPixel's delivered projects.
  */
 export const techStack: TechCategory[] = [
   {

@@ -33,10 +33,12 @@ export function ScrollytellingStageVisual({
           <motion.div
             key="stage-0"
             {...motionProps}
-            className="w-full max-w-xl sm:[transform:rotateY(-6deg)_rotateX(3deg)]"
+            className={`w-full max-w-xl transform-gpu ${
+              shouldReduceMotion ? "" : "sm:[transform:rotateY(-6deg)_rotateX(3deg)]"
+            }`}
           >
             {/* Studio Tablet Frame */}
-            <div className="relative rounded-[18px] bg-gradient-to-b from-[#3a403c] to-[#1e2320] p-[2.5px] shadow-[0_30px_80px_-15px_rgba(0,0,0,0.75)] sm:rounded-[22px] sm:p-[3px]">
+            <div className="relative rounded-[18px] bg-gradient-to-b from-[#3a403c] to-[#1e2320] p-[2.5px] shadow-2xl sm:rounded-[22px] sm:p-[3px] sm:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.75)]">
               <div className="relative overflow-hidden rounded-[16px] bg-[#0a0c0b] p-2.5 sm:rounded-[20px] sm:p-4">
                 <div className="mx-auto mb-2 h-1.5 w-1.5 rounded-full bg-[#242a26] sm:mb-2.5" />
                 <div className="relative overflow-hidden rounded-[10px] border border-[#242e28] bg-[#111613] p-4 text-[#f4f6f4] sm:p-5">
@@ -108,7 +110,7 @@ export function ScrollytellingStageVisual({
           <motion.div
             key="stage-1"
             {...motionProps}
-            className="w-full max-w-xl"
+            className="w-full max-w-xl transform-gpu"
           >
             {/* Studio Laptop Frame */}
             <div className="mx-auto w-[96%] rounded-t-[14px] bg-gradient-to-b from-[#454b47] to-[#232825] p-[2px] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.8)] sm:w-[92%] sm:rounded-t-[16px]">
@@ -184,7 +186,7 @@ export function ScrollytellingStageVisual({
           <motion.div
             key="stage-2"
             {...motionProps}
-            className="relative flex w-full max-w-xl flex-col items-center justify-center gap-4 sm:flex-row sm:items-end"
+            className="relative flex w-full max-w-xl transform-gpu flex-col items-center justify-center gap-4 sm:flex-row sm:items-end"
           >
             {/* Desktop Browser Window */}
             <div className="w-full rounded-[14px] bg-gradient-to-b from-[#3f4541] to-[#222724] p-[2px] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.8)] sm:w-[82%]">
@@ -279,7 +281,7 @@ export function ScrollytellingStageVisual({
           <motion.div
             key="stage-3"
             {...motionProps}
-            className="w-full max-w-xl"
+            className="w-full max-w-xl transform-gpu"
           >
             {/* Studio Desktop Monitor */}
             <div className="rounded-[14px] bg-gradient-to-b from-[#464c48] to-[#232825] p-[2.5px] shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] sm:rounded-[16px] sm:p-[3px]">

@@ -14,8 +14,8 @@ export function ScrollytellingSection() {
   const containerRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
+  const progressTextRef = useRef<HTMLSpanElement>(null);
   const [activeStage, setActiveStage] = useState(0);
-  const [progressPercent, setProgressPercent] = useState(0);
   const { ready, reducedMotion, tier } = useDeviceCapability();
 
   const usePinnedExperience = ready && !reducedMotion && tier === "desktop";
@@ -38,11 +38,14 @@ export function ScrollytellingSection() {
           const p = self.progress;
           const stageIdx = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
           setActiveStage((prev) => (prev !== stageIdx ? stageIdx : prev));
-          setProgressPercent(Math.round(p * 100));
+          if (progressTextRef.current) {
+            progressTextRef.current.textContent = `${String(Math.round(p * 100)).padStart(2, "0")}%`;
+          }
         },
       });
 
       triggerRef.current = st;
+      ScrollTrigger.refresh();
     },
     { scope: containerRef, dependencies: [usePinnedExperience] }
   );
@@ -50,7 +53,9 @@ export function ScrollytellingSection() {
   const handleStageSelect = (idx: number) => {
     setActiveStage(idx);
     const targetProgress = idx * 0.25 + 0.06;
-    setProgressPercent(Math.round(targetProgress * 100));
+    if (progressTextRef.current) {
+      progressTextRef.current.textContent = `${String(Math.round(targetProgress * 100)).padStart(2, "0")}%`;
+    }
 
     const st = triggerRef.current;
     if (st) {
@@ -83,7 +88,7 @@ export function ScrollytellingSection() {
                 key={stage.id}
                 type="button"
                 onClick={() => setActiveStage(idx)}
-                className={`rounded-sm px-3.5 py-2 font-mono text-xs transition-colors ${
+                className={`min-h-[44px] rounded-sm px-4 py-2.5 font-mono text-xs transition-colors ${
                   idx === activeStage
                     ? "bg-accent text-white"
                     : "bg-surface-dark-elevated text-ink-on-dark-muted hover:text-ink-on-dark"
@@ -126,21 +131,24 @@ export function ScrollytellingSection() {
     >
       <div
         ref={stickyRef}
-        className="mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-4 py-12 sm:px-6 lg:px-8"
+        className="mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-4 py-8 sm:px-6 lg:px-8 lg:py-10"
       >
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Narrative Column */}
           <div className="lg:col-span-5">
             <div className="flex items-center justify-between border-b border-border-dark pb-4">
               <span className="font-mono text-xs uppercase tracking-widest text-accent">
                 {currentStage.label}
               </span>
-              <span className="font-mono text-xs text-ink-on-dark-muted">
-                {String(progressPercent).padStart(2, "0")}%
+              <span
+                ref={progressTextRef}
+                className="font-mono text-xs text-ink-on-dark-muted"
+              >
+                00%
               </span>
             </div>
 
-            <div className="mt-8 min-h-[210px]">
+            <div className="mt-6 min-h-[180px] lg:mt-8">
               <h2 className="text-3xl font-semibold leading-tight tracking-tight text-ink-on-dark sm:text-4xl">
                 {currentStage.headline}
               </h2>
@@ -181,7 +189,7 @@ export function ScrollytellingSection() {
           </div>
 
           {/* Right Real-DOM 3D-Perspective Device Stage */}
-          <div className="relative flex min-h-[420px] w-full items-center justify-center lg:col-span-7 lg:min-h-[500px]">
+          <div className="relative flex min-h-[380px] w-full items-center justify-center lg:col-span-7 lg:min-h-[440px]">
             <ScrollytellingStageVisual activeStage={activeStage} />
           </div>
         </div>

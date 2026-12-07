@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface TypewriterTextProps {
   phrases: string[];
@@ -18,6 +18,8 @@ export function TypewriterText({
   pauseMs = 2600,
 }: TypewriterTextProps) {
   const safePhrases = phrases.length > 0 ? phrases : [""];
+  const containerRef = useRef<HTMLSpanElement>(null);
+  const [isInView, setIsInView] = useState(true);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charCount, setCharCount] = useState(safePhrases[0].length);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -25,7 +27,22 @@ export function TypewriterText({
   const currentPhrase = safePhrases[phraseIndex % safePhrases.length];
 
   useEffect(() => {
-    if (reducedMotion || safePhrases.length === 0) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || !isInView || safePhrases.length === 0) return;
 
     let timer: number;
 
@@ -54,6 +71,7 @@ export function TypewriterText({
     currentPhrase.length,
     deleteSpeedMs,
     isDeleting,
+    isInView,
     pauseMs,
     reducedMotion,
     safePhrases.length,
@@ -66,7 +84,7 @@ export function TypewriterText({
   const isPaused = !isDeleting && charCount === currentPhrase.length;
 
   return (
-    <span className="relative grid grid-cols-1 grid-rows-1">
+    <span ref={containerRef} className="relative grid grid-cols-1 grid-rows-1">
       {/* Reserve max height across all phrases to prevent any layout shift */}
       {safePhrases.map((phrase) => (
         <span

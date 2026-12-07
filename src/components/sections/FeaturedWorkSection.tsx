@@ -34,7 +34,7 @@ export function FeaturedWorkSection() {
             return (
               <article
                 key={project.slug}
-                className="grid grid-cols-1 items-center gap-8 border border-border bg-surface-elevated p-6 sm:p-10 lg:grid-cols-12 lg:gap-12"
+                className="grid grid-cols-1 items-center gap-8 border border-border bg-surface-elevated p-4 sm:p-10 lg:grid-cols-12 lg:gap-12"
               >
                 {/* Visual Device Mockup Frame */}
                 <div
@@ -42,7 +42,7 @@ export function FeaturedWorkSection() {
                     isEven ? "lg:order-1" : "lg:order-2"
                   } lg:col-span-7`}
                 >
-                  <div className="group relative overflow-hidden border border-border bg-surface p-5 sm:p-8">
+                  <div className="group relative overflow-hidden border border-border bg-surface p-3 sm:p-8">
                     <div className="flex items-center justify-between border-b border-border pb-3">
                       <div className="flex items-center gap-1.5">
                         <span className="h-2.5 w-2.5 rounded-full bg-accent" />

@@ -26,11 +26,11 @@ export function HeroScene({
 
   const textures = useMemo(() => {
     return {
-      browser: createUITexture("browser"),
-      dashboard: createUITexture("dashboard"),
-      mobile: createUITexture("mobile"),
+      browser: createUITexture("browser", tier),
+      dashboard: createUITexture("dashboard", tier),
+      mobile: createUITexture("mobile", tier),
     };
-  }, []);
+  }, [tier]);
 
   useEffect(() => {
     return () => {
@@ -49,7 +49,7 @@ export function HeroScene({
     if (!root || !laptop || !phone) return;
 
     const scroll = scrollProgressRef.current;
-    const damp = Math.min(1, delta * 5);
+    const damp = Math.min(1, Math.min(delta, 0.05) * 5);
 
     if (reducedMotion) {
       root.rotation.set(0.06, -0.1, 0);
@@ -84,6 +84,7 @@ export function HeroScene({
             texture={textures.browser}
             position={[0.18, 0.12, -0.35]}
             rotation={[0, -0.1, 0]}
+            enableGlassSheen={tier === "desktop"}
           />
         </group>
 
@@ -94,6 +95,7 @@ export function HeroScene({
             position={[-1.18, -1.0, 0.78]}
             rotation={[0, 0.3, 0]}
             scale={0.88}
+            enableGlassSheen={tier === "desktop"}
           />
         </group>
 
@@ -104,6 +106,7 @@ export function HeroScene({
             position={[1.38, -0.3, 0.92]}
             rotation={[-0.04, -0.24, 0]}
             scale={0.94}
+            enableGlassSheen={tier === "desktop"}
           />
         </group>
 
@@ -113,6 +116,8 @@ export function HeroScene({
           scale={8}
           blur={2.4}
           far={3.2}
+          frames={1}
+          resolution={tier === "desktop" ? 256 : 128}
           color="#141916"
         />
       </group>

@@ -40,19 +40,15 @@ export function TestimonialsSection() {
           <div className="mt-10 grid grid-cols-1 gap-6 border border-border bg-surface-elevated p-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
               <span className="font-mono text-xs uppercase tracking-widest text-ink-muted">
-                Verified Reviews Slot
+                Client References
               </span>
               <h3 className="mt-2 text-xl font-medium tracking-tight text-ink">
                 Client testimonials are published only with verified attribution.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                We do not display fabricated quotes or unverified logos. Once you
-                add verified reviews to{" "}
-                <code className="font-mono text-xs text-ink">
-                  src/data/testimonials.ts
-                </code>
-                , they will automatically appear here with client name, role,
-                company, and related project links.
+                We only publish feedback with direct client attribution.
+                Project references and outcomes are available on request during
+                project scoping.
               </p>
             </div>
             <div className="lg:col-span-4 lg:text-right">

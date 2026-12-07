@@ -50,7 +50,7 @@ export function GenPixelLogo({
             variant === "light" ? "text-ink" : "text-ink-on-dark"
           }`}
         >
-          Genpixel
+          GenPixel
         </span>
       )}
     </span>

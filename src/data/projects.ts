@@ -35,7 +35,7 @@ export const projects: ProjectCaseStudy[] = [
   {
     slug: "industry-mart",
     isPlaceholder: false,
-    name: "IndustryMart.com – Industrial E-Commerce Platform",
+    name: "IndustryMart.com — Industrial E-Commerce Platform",
     category: "E-Commerce Platform",
     industry: "Industrial Automation & B2B",
     shortDescription:
@@ -79,7 +79,7 @@ export const projects: ProjectCaseStudy[] = [
       ],
       challenges: [
         "Organizing thousands of technical SKUs into intuitive category and brand paths",
-        "Ensuring seamless checkout across cards, UPI, and RuPay on mobile and desktop",
+        "Supporting reliable checkout across cards, UPI, and RuPay on mobile and desktop",
       ],
       strategyAndPlanning:
         "Architected a structured catalog and merchandising system paired with modular account, order-tracking, and seller workflows.",
@@ -171,7 +171,7 @@ export const projects: ProjectCaseStudy[] = [
   {
     slug: "krishiva-innovatives",
     isPlaceholder: false,
-    name: "Krishiva Innovatives – Electrical & Solar Contracting",
+    name: "Krishiva Innovatives — Electrical & Solar Contracting",
     category: "Website Development",
     industry: "Electrical Engineering & Solar Energy",
     shortDescription:
@@ -275,7 +275,7 @@ export const projects: ProjectCaseStudy[] = [
       strategyAndPlanning:
         "Mapped user journeys from initial wellness assessment through practitioner booking and ongoing program access.",
       uiUxApproach:
-        "Created a calm, accessible interface that guides visitors smoothly through assessments, program details, and appointment booking.",
+        "Created a calm, accessible interface that guides visitors clearly through assessments, program details, and appointment booking.",
       developmentImplementation:
         "Implemented wellness program management, assessment logic, practitioner scheduling, subscription billing, and REST API integrations.",
       mainFunctionalities: [
@@ -372,7 +372,7 @@ export const projects: ProjectCaseStudy[] = [
       introduction:
         "Findmy Landrover is a used cars purchase e-commerce platform in South Africa built with Laravel and Vue (Nuxt.js).",
       clientBackground:
-        "Built to give South African Land Rover buyers a specialized, reliable online destination for browsing and purchasing pre-owned vehicles.",
+        "Built to give South African Land Rover buyers a specialized platform for browsing and purchasing pre-owned vehicles.",
       requirements: [
         "Specialized vehicle catalog with fast model and trim filtering",
         "Responsive mobile and desktop browsing experience",
@@ -399,7 +399,7 @@ export const projects: ProjectCaseStudy[] = [
   {
     slug: "kpj-travels",
     isPlaceholder: false,
-    name: "KP&J Travels – Innova Taxi & Cab Rental",
+    name: "KP&J Travels — Innova Taxi & Cab Rental",
     category: "Website Development",
     industry: "Travel & Transportation",
     shortDescription:
@@ -414,7 +414,7 @@ export const projects: ProjectCaseStudy[] = [
     contribution:
       "End-to-end design, frontend development, local SEO optimization, and deployment",
     challengesAddressed:
-      "Making it effortless for mobile travelers in Ahmedabad to evaluate vehicle options and call or book a cab within seconds.",
+      "Making it fast for mobile travelers in Ahmedabad to evaluate vehicle options and call or book a cab within seconds.",
     solutionDelivered:
       "Designed and built a fast, mobile-first business website tailored for local search visibility and immediate booking inquiries.",
     liveUrl: "https://kpjtravelagency.vercel.app/",
@@ -488,7 +488,7 @@ export const projects: ProjectCaseStudy[] = [
       ],
       challenges: [
         "Presenting analytics-focused services in a clear, accessible layout",
-        "Ensuring smooth responsiveness across desktop and mobile viewports",
+        "Ensuring consistent responsiveness across desktop and mobile viewports",
       ],
       strategyAndPlanning:
         "Structured service pages and agency positioning around measurable marketing outcomes and clear inquiry paths.",

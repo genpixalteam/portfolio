@@ -49,6 +49,21 @@ export function ServicesSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveIndex(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                      e.preventDefault();
+                      setActiveIndex((idx + 1) % services.length);
+                    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                      e.preventDefault();
+                      setActiveIndex((idx - 1 + services.length) % services.length);
+                    } else if (e.key === "Home") {
+                      e.preventDefault();
+                      setActiveIndex(0);
+                    } else if (e.key === "End") {
+                      e.preventDefault();
+                      setActiveIndex(services.length - 1);
+                    }
+                  }}
                   className={`group flex items-center justify-between px-3 py-5 text-left transition-colors ${
                     isSelected
                       ? "bg-surface-elevated"

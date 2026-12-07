@@ -35,7 +35,7 @@ export async function POST(request: Request) {
           ok: false,
           backendConfigured: false,
           message:
-            "Form validation succeeded, but no submission backend is currently connected. Configure an email/CRM integration in src/app/api/contact/route.ts to receive inquiries.",
+            "Inquiry submission is currently unavailable because no backend webhook is configured.",
         },
         { status: 501 }
       );

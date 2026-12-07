@@ -46,7 +46,7 @@ export const scrollytellingStages: ScrollytellingStage[] = [
     id: "launch-grow",
     number: "04",
     label: "Stage 04 — Launch & Grow",
-    headline: "Built with purpose. Ready for what's next.",
+    headline: "Built for reliability and long-term growth.",
     description:
       "We deliver, deploy, and support solutions that help businesses move forward.",
     highlights: ["Smooth Launch", "Fast & Search-Ready", "Ongoing Support"],

@@ -37,7 +37,7 @@ export function ProcessTimelineSection() {
                 processStages.length - 1,
                 Math.floor(self.progress * processStages.length)
               );
-              setActiveIndex(idx);
+              setActiveIndex((prev) => (prev !== idx ? idx : prev));
             },
           },
         }
@@ -55,7 +55,7 @@ export function ProcessTimelineSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Sticky Left Overview */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
             <p className="font-mono text-xs uppercase tracking-widest text-accent">
               Development Process
             </p>
@@ -69,7 +69,7 @@ export function ProcessTimelineSection() {
 
             <div className="mt-8 border border-border-dark bg-surface-dark-elevated p-5">
               <p className="font-mono text-[11px] uppercase tracking-wider text-ink-on-dark-muted">
-                Active Stage Preview
+                Current Stage
               </p>
               <p className="mt-2 font-mono text-xs text-accent">
                 Stage {processStages[activeIndex]?.number}
@@ -108,7 +108,7 @@ export function ProcessTimelineSection() {
             <div
               ref={railFillRef}
               aria-hidden="true"
-              className="absolute bottom-2 left-2.5 top-2 w-px origin-top bg-accent"
+              className="absolute bottom-2 left-2.5 top-2 w-px origin-top bg-accent will-change-transform"
               style={{ transform: reducedMotion ? "scaleY(1)" : "scaleY(0)" }}
             />
 
