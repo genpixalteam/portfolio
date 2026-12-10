@@ -7,6 +7,7 @@ import { projects } from "@/data/projects";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { absoluteUrl, SITE_URL } from "@/config/site";
 import { company } from "@/data/company";
 
@@ -64,6 +65,11 @@ export default async function ServiceDetailPage({
 
   return (
     <>
+      <PageViewTracker
+        type="service"
+        serviceName={service.title}
+        serviceSlug={service.slug}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",

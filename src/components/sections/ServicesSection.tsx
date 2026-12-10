@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { services } from "@/data/services";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { trackViewService } from "@/lib/analytics";
 
 export function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -44,7 +45,17 @@ export function ServicesSection() {
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`mobile-service-panel-${service.slug}`}
-                  onClick={() => setActiveIndex(isOpen ? -1 : idx)}
+                  onClick={() => {
+                    const nextOpen = !isOpen;
+                    setActiveIndex(nextOpen ? idx : -1);
+                    if (nextOpen) {
+                      trackViewService({
+                        serviceName: service.title,
+                        serviceSlug: service.slug,
+                        viewSource: "home_tab",
+                      });
+                    }
+                  }}
                   className="flex w-full items-center justify-between gap-4 px-2 py-4 text-left"
                 >
                   <div className="flex items-center gap-3">
@@ -115,7 +126,14 @@ export function ServicesSection() {
                   role="tab"
                   aria-selected={isSelected}
                   aria-controls="service-detail-panel"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => {
+                    setActiveIndex(idx);
+                    trackViewService({
+                      serviceName: service.title,
+                      serviceSlug: service.slug,
+                      viewSource: "home_tab",
+                    });
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
                       e.preventDefault();

@@ -15,6 +15,11 @@ import { GOOGLE_SCRIPT_URL, isGoogleScriptConfigured } from "@/config/leads";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { type FormErrors, inquirySchema } from "@/lib/contact-schema";
+import {
+  trackFormStart,
+  trackFormSubmit,
+  trackGenerateLead,
+} from "@/lib/analytics";
 
 interface ContactSectionProps {
   headingAs?: "h1" | "h2";
@@ -50,6 +55,16 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
   const [statusMessage, setStatusMessage] = useState("");
   const isSubmittingRef = useRef(false);
   const formLoadedAtRef = useRef<number>(0);
+  const hasStartedFormRef = useRef(false);
+
+  const handleFormStart = () => {
+    if (hasStartedFormRef.current) return;
+    hasStartedFormRef.current = true;
+    trackFormStart({
+      formType: "project_inquiry",
+      serviceSelected: formState.serviceRequired,
+    });
+  };
 
   useEffect(() => {
     formLoadedAtRef.current = Date.now();
@@ -100,6 +115,10 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
 
     isSubmittingRef.current = true;
     setStatus("submitting");
+    trackFormSubmit({
+      formType: "project_inquiry",
+      serviceSelected: parsed.data.serviceRequired,
+    });
 
     const submissionId =
       typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
@@ -136,6 +155,12 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
       }
 
       setStatus("success");
+      trackGenerateLead({
+        formType: "project_inquiry",
+        leadSource: "website_form",
+        serviceSelected: parsed.data.serviceRequired,
+      });
+      hasStartedFormRef.current = false;
       setStatusMessage(
         data.message ?? "Inquiry received. We will respond within one business day."
       );
@@ -243,7 +268,12 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
 
         {/* Right Inquiry Form */}
         <div className="border border-border bg-surface-elevated p-6 sm:p-10 lg:col-span-7">
-          <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <form
+            onSubmit={handleSubmit}
+            onFocusCapture={handleFormStart}
+            noValidate
+            className="space-y-5"
+          >
             {/* Honeypot */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="websiteTrap">Website</label>

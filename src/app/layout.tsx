@@ -6,7 +6,10 @@ import { Footer } from "@/components/layout/Footer";
 import { SITE_URL, absoluteUrl } from "@/config/site";
 import { company } from "@/data/company";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { ChatWidgetLoader } from "@/components/chat/ChatWidgetLoader";
+
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() ?? "";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -22,6 +25,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: {
+    google: "6XqpAX0XUJERdwVLBLM95AJirxGrmoAdA9B3JfLkzXw",
+  },
   title: {
     default: `${company.name} — Software Engineering & Web Development Studio`,
     template: `%s | ${company.name}`,
@@ -51,6 +57,7 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface text-ink">
+        {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
         <JsonLd
           data={{
             "@context": "https://schema.org",

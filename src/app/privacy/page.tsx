@@ -45,7 +45,20 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2 className="text-lg font-semibold text-ink">
-            3. Contact &amp; Data Requests
+            3. Analytics &amp; Website Telemetry
+          </h2>
+          <p className="mt-2">
+            We use Google Tag Manager and Google Analytics 4 to understand
+            aggregated visitor traffic, page engagement, and referral sources so
+            we can improve our website and services. Analytics events do not
+            collect personally identifiable form inputs such as your name, email
+            address, or project description. You can opt out using browser
+            privacy controls or Google&apos;s Analytics Opt-out Browser Add-on.
+          </p>
+        </section>
+        <section>
+          <h2 className="text-lg font-semibold text-ink">
+            4. Contact &amp; Data Requests
           </h2>
           <p className="mt-2">
             To request access to, correction of, or deletion of your inquiry

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, Info } from "lucide-react";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { absoluteUrl, SITE_URL } from "@/config/site";
 import { company } from "@/data/company";
 
@@ -65,6 +66,12 @@ export default async function CaseStudyPage({
 
   return (
     <>
+      <PageViewTracker
+        type="portfolio"
+        projectName={project.name}
+        projectSlug={project.slug}
+        projectCategory={project.category}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",

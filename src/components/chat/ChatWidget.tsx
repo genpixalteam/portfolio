@@ -18,6 +18,11 @@ import { GenPixelLogo } from "@/components/brand/GenPixelLogo";
 import { GOOGLE_SCRIPT_URL, isGoogleScriptConfigured } from "@/config/leads";
 import { services } from "@/data/services";
 import { inquirySchema } from "@/lib/contact-schema";
+import {
+  trackFormStart,
+  trackFormSubmit,
+  trackGenerateLead,
+} from "@/lib/analytics";
 import { FormattedMessage } from "./FormattedMessage";
 
 const STARTER_PROMPTS = [
@@ -71,6 +76,16 @@ export default function ChatWidget() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const turnstileRef = useRef<HTMLDivElement>(null);
+  const hasStartedLeadFormRef = useRef(false);
+
+  const handleLeadFormStart = () => {
+    if (hasStartedLeadFormRef.current) return;
+    hasStartedLeadFormRef.current = true;
+    trackFormStart({
+      formType: "chatbot_lead_form",
+      serviceSelected: leadService,
+    });
+  };
 
   const transport = useMemo(
     () =>
@@ -159,7 +174,13 @@ export default function ChatWidget() {
       return;
     }
 
+    if (leadStatus === "submitting") return;
+
     setLeadStatus("submitting");
+    trackFormSubmit({
+      formType: "chatbot_lead_form",
+      serviceSelected: parsed.data.serviceRequired,
+    });
     try {
       const res = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
@@ -172,6 +193,12 @@ export default function ChatWidget() {
       });
       if (!res.ok) throw new Error("Submission failed");
       setLeadStatus("success");
+      trackGenerateLead({
+        formType: "chatbot_lead_form",
+        leadSource: "ai_chatbot",
+        serviceSelected: parsed.data.serviceRequired,
+      });
+      hasStartedLeadFormRef.current = false;
       setLeadName("");
       setLeadEmail("");
       setLeadBrief("");
@@ -316,6 +343,7 @@ export default function ChatWidget() {
               {showLeadForm && (
                 <form
                   onSubmit={handleLeadSubmit}
+                  onFocusCapture={handleLeadFormStart}
                   className="space-y-2.5 rounded-md border border-border bg-surface p-3"
                 >
                   <div className="flex items-center justify-between">
