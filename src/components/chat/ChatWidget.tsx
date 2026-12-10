@@ -191,12 +191,12 @@ export default function ChatWidget() {
       ) : null}
 
       {/* Floating Launcher */}
-      <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
+      <div className="fixed bottom-16 right-5 z-[60] flex flex-col items-end gap-3">
         {isOpen && (
           <section
             role="dialog"
             aria-label="GenPixel AI Assistant"
-            className="flex h-[540px] max-h-[calc(100vh-6rem)] w-[calc(100vw-2.5rem)] max-w-[400px] flex-col overflow-hidden rounded-sm border border-border bg-surface-elevated shadow-xl"
+            className="flex h-[540px] max-h-[calc(100vh-8rem)] w-[calc(100vw-2.5rem)] max-w-[400px] flex-col overflow-hidden rounded-sm border border-border bg-surface-elevated shadow-xl"
           >
             {/* Header */}
             <header className="flex items-center justify-between border-b border-border-dark bg-surface-dark px-4 py-3 text-ink-on-dark">
