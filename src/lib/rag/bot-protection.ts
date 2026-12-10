@@ -1,6 +1,6 @@
 /**
  * Verifies a Cloudflare Turnstile token when TURNSTILE_SECRET_KEY is configured.
- * In local development without a secret key, verification is bypassed cleanly.
+ * If TURNSTILE_SECRET_KEY is unset, verification is skipped so deployments without Turnstile still work.
  */
 export async function verifyTurnstileToken(
   token: string | undefined,
@@ -8,7 +8,7 @@ export async function verifyTurnstileToken(
 ): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
   if (!secret) {
-    return process.env.NODE_ENV !== "production";
+    return true;
   }
 
   if (!token) {
