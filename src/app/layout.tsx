@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SITE_URL, absoluteUrl } from "@/config/site";
 import { company } from "@/data/company";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ChatWidgetLoader } from "@/components/chat/ChatWidgetLoader";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -74,6 +75,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <ChatWidgetLoader />
       </body>
     </html>
   );
