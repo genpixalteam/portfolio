@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   CheckCircle2,
-  Clock,
   Info,
   Loader2,
   Mail,
@@ -219,17 +218,6 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
                 </div>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                  Response Time
-                </p>
-                <p className="mt-1 font-medium text-ink">
-                  Within 1 business day
-                </p>
-              </div>
-            </div>
           </div>
 
           <div className="mt-8 border-t border-border pt-6">
@@ -382,55 +370,6 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
                       {service.title}
                     </option>
                   ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="budgetRange"
-                  className="block font-mono text-xs uppercase tracking-wider text-ink"
-                >
-                  Estimated Budget <span className="text-ink-muted">(Optional)</span>
-                </label>
-                <select
-                  id="budgetRange"
-                  name="budgetRange"
-                  value={formState.budgetRange}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, budgetRange: e.target.value }))
-                  }
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
-                >
-                  <option value="">Not sure yet</option>
-                  <option value="Under $2,500">Under $2,500</option>
-                  <option value="$2,500 – $7,500">$2,500 – $7,500</option>
-                  <option value="$7,500 – $15,000">$7,500 – $15,000</option>
-                  <option value="$15,000+">$15,000+</option>
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="timeline"
-                  className="block font-mono text-xs uppercase tracking-wider text-ink"
-                >
-                  Target Timeline <span className="text-ink-muted">(Optional)</span>
-                </label>
-                <select
-                  id="timeline"
-                  name="timeline"
-                  value={formState.timeline}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, timeline: e.target.value }))
-                  }
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
-                >
-                  <option value="">Flexible</option>
-                  <option value="ASAP (2–4 weeks)">ASAP (2–4 weeks)</option>
-                  <option value="1–2 months">1–2 months</option>
-                  <option value="3+ months">3+ months</option>
                 </select>
               </div>
             </div>
