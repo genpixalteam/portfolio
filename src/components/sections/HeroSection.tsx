@@ -181,7 +181,7 @@ export function HeroSection() {
         </div>
 
         {/* Interactive 3D Composition Column (Desktop & Tablet) / Architectural Preview (Mobile) */}
-        <div className="relative h-[300px] w-full sm:h-[420px] lg:col-span-6 lg:h-[560px]">
+        <div className="relative h-[300px] w-full sm:h-[420px] lg:col-span-6 lg:h-[460px] xl:h-[560px]">
           {!ready || tier === "mobile" ? (
             <HeroFallback />
           ) : (
@@ -189,7 +189,7 @@ export function HeroSection() {
               webglSupported={webglSupported}
               tier={tier}
               isLowEnd={isLowEnd}
-              cameraPosition={[0, 0.15, 6.5]}
+              cameraPosition={[0, 0.15, 6.8]}
               fov={35}
               fallback={<HeroFallback />}
               ariaLabel="Interactive 3D composition showing a desktop web browser, dashboard interface, and mobile application"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
 import { createUITexture } from "./textures";
@@ -38,7 +38,9 @@ export function HeroScene({
     };
   }, [textures]);
 
-  const baseScale = tier === "mobile" ? 0.86 : tier === "tablet" ? 0.84 : 0.84;
+  const aspect = useThree((state) => state.viewport.aspect);
+  const baseScale =
+    (tier === "mobile" ? 0.86 : 0.84) * Math.min(1, aspect / 1.1);
 
   useFrame((state, delta) => {
     const root = rootGroupRef.current;
