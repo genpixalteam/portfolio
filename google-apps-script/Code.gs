@@ -152,7 +152,12 @@ function doPost(e) {
       sanitizeForSheet(pageUrl),
     ];
     sheet.insertRowAfter(1);
-    sheet.getRange(2, 1, 1, rowValues.length).setValues([rowValues]);
+    sheet
+      .getRange(2, 1, 1, rowValues.length)
+      .setValues([rowValues])
+      .setBackground(null)
+      .setFontWeight("normal")
+      .setFontColor("#000000");
 
     // Mark as recently submitted after successful write
     cache.put(contentKey, "1", DUPLICATE_WINDOW_SECONDS);
