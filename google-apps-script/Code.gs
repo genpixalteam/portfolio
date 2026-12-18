@@ -67,7 +67,7 @@ function doPost(e) {
     var companyName = cleanInput(payload.companyName, 200);
     var serviceRequired = cleanInput(payload.serviceRequired, 150);
     var projectDescription = cleanInput(payload.projectDescription, 3000);
-    var pageUrl = cleanInput(payload.pageUrl, 500);
+    var pageUrl = cleanInput(payload.pageUrl || payload.sourceUrl, 500);
     var submissionId = cleanInput(payload.submissionId, 100);
 
     var errors = {};
@@ -76,9 +76,6 @@ function doPost(e) {
     }
     if (!isValidEmail(workEmail)) {
       errors.workEmail = ["Please enter a valid work email address."];
-    }
-    if (companyName.length < 1) {
-      errors.companyName = ["Please enter your company or business name."];
     }
     if (serviceRequired.length < 1) {
       errors.serviceRequired = ["Please select a service."];
@@ -143,8 +140,8 @@ function doPost(e) {
       "-" +
       Math.floor(1000 + Math.random() * 9000);
 
-    // 6. Sanitize cells against formula injection and append row
-    sheet.appendRow([
+    // 6. Sanitize cells against formula injection and insert at top (row 2)
+    var rowValues = [
       leadId,
       formattedTimestamp,
       sanitizeForSheet(fullName),
@@ -153,7 +150,9 @@ function doPost(e) {
       sanitizeForSheet(serviceRequired),
       sanitizeForSheet(projectDescription),
       sanitizeForSheet(pageUrl),
-    ]);
+    ];
+    sheet.insertRowAfter(1);
+    sheet.getRange(2, 1, 1, rowValues.length).setValues([rowValues]);
 
     // Mark as recently submitted after successful write
     cache.put(contentKey, "1", DUPLICATE_WINDOW_SECONDS);

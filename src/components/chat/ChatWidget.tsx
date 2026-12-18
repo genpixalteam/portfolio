@@ -187,11 +187,15 @@ export default function ChatWidget() {
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           ...parsed.data,
+          companyName: parsed.data.companyName || "Via AI Chatbot",
+          pageUrl: `${window.location.href} (AI Chatbot)`,
           submissionId: crypto.randomUUID(),
-          sourceUrl: `${window.location.href} (AI Chatbot)`,
         }),
       });
-      if (!res.ok) throw new Error("Submission failed");
+      const data = (await res.json()) as { ok?: boolean; message?: string };
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.message ?? "Submission failed");
+      }
       setLeadStatus("success");
       trackGenerateLead({
         formType: "chatbot_lead_form",
@@ -202,9 +206,13 @@ export default function ChatWidget() {
       setLeadName("");
       setLeadEmail("");
       setLeadBrief("");
-    } catch {
+    } catch (err) {
       setLeadStatus("error");
-      setLeadError("Could not send inquiry right now. Please try the Contact page.");
+      setLeadError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Could not send inquiry right now. Please try the Contact page.",
+      );
     }
   };
 
