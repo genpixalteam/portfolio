@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { processStages } from "@/data/process";
-import { useDeviceCapability } from "@/hooks/useDeviceCapability";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -15,11 +14,10 @@ export function ProcessTimelineSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const railFillRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const { reducedMotion } = useDeviceCapability();
 
   useGSAP(
     () => {
-      if (reducedMotion || !sectionRef.current || !railFillRef.current) return;
+      if (!sectionRef.current || !railFillRef.current) return;
 
       gsap.fromTo(
         railFillRef.current,
@@ -43,7 +41,7 @@ export function ProcessTimelineSection() {
         }
       );
     },
-    { scope: sectionRef, dependencies: [reducedMotion] }
+    { scope: sectionRef }
   );
 
   return (
@@ -109,7 +107,7 @@ export function ProcessTimelineSection() {
               ref={railFillRef}
               aria-hidden="true"
               className="absolute bottom-2 left-2.5 top-2 w-px origin-top bg-accent will-change-transform"
-              style={{ transform: reducedMotion ? "scaleY(1)" : "scaleY(0)" }}
+              style={{ transform: "scaleY(0)" }}
             />
 
             <div className="space-y-6">

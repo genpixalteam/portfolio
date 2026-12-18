@@ -36,7 +36,6 @@ interface SceneCanvasProps {
   fallback: ReactNode;
   webglSupported: boolean;
   tier: ViewportTier;
-  reducedMotion?: boolean;
   isLowEnd?: boolean;
   cameraPosition?: [number, number, number];
   fov?: number;
@@ -49,7 +48,6 @@ export function SceneCanvas({
   fallback,
   webglSupported,
   tier,
-  reducedMotion = false,
   isLowEnd = false,
   cameraPosition = [0, 0.3, 6.2],
   fov = 38,
@@ -75,7 +73,7 @@ export function SceneCanvas({
     return () => observer.disconnect();
   }, []);
 
-  if (!webglSupported || contextLost || reducedMotion || isLowEnd) {
+  if (!webglSupported || contextLost || isLowEnd) {
     return <>{fallback}</>;
   }
 

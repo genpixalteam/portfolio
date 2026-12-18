@@ -8,7 +8,6 @@ export interface DeviceCapability {
   ready: boolean;
   webglSupported: boolean;
   isLowEnd: boolean;
-  reducedMotion: boolean;
   tier: ViewportTier;
 }
 
@@ -79,25 +78,21 @@ export function useDeviceCapability(): DeviceCapability {
     ready: false,
     webglSupported: true,
     isLowEnd: false,
-    reducedMotion: false,
     tier: "desktop",
   });
 
   useEffect(() => {
     const hardware = detectHardwareInfo();
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafId = 0;
 
     const update = () => {
       const nextTier = getViewportTier(window.innerWidth);
-      const nextReduced = motionQuery.matches;
 
       setCapability((prev) => {
         if (
           prev.ready &&
           prev.webglSupported === hardware.webglSupported &&
           prev.isLowEnd === hardware.isLowEnd &&
-          prev.reducedMotion === nextReduced &&
           prev.tier === nextTier
         ) {
           return prev;
@@ -106,7 +101,6 @@ export function useDeviceCapability(): DeviceCapability {
           ready: true,
           webglSupported: hardware.webglSupported,
           isLowEnd: hardware.isLowEnd,
-          reducedMotion: nextReduced,
           tier: nextTier,
         };
       });
@@ -121,12 +115,10 @@ export function useDeviceCapability(): DeviceCapability {
     };
 
     update();
-    motionQuery.addEventListener("change", update);
     window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      motionQuery.removeEventListener("change", update);
       window.removeEventListener("resize", handleResize);
     };
   }, []);

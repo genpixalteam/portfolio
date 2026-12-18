@@ -10,13 +10,11 @@ import type { ViewportTier } from "@/hooks/useDeviceCapability";
 
 interface HeroSceneProps {
   scrollProgressRef: React.MutableRefObject<number>;
-  reducedMotion: boolean;
   tier: ViewportTier;
 }
 
 export function HeroScene({
   scrollProgressRef,
-  reducedMotion,
   tier,
 }: HeroSceneProps) {
   const rootGroupRef = useRef<THREE.Group>(null);
@@ -50,12 +48,6 @@ export function HeroScene({
 
     const scroll = scrollProgressRef.current;
     const damp = Math.min(1, Math.min(delta, 0.05) * 5);
-
-    if (reducedMotion) {
-      root.rotation.set(0.06, -0.1, 0);
-      root.position.set(0, 0.2, 0);
-      return;
-    }
 
     const pointerX = tier === "mobile" ? 0 : state.pointer.x;
     const pointerY = tier === "mobile" ? 0 : state.pointer.y;

@@ -107,12 +107,12 @@ function HeroFallback() {
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollProgressRef = useRef(0);
-  const { ready, webglSupported, isLowEnd, reducedMotion, tier } =
+  const { ready, webglSupported, isLowEnd, tier } =
     useDeviceCapability();
 
   useGSAP(
     () => {
-      if (reducedMotion || !sectionRef.current) return;
+      if (!sectionRef.current) return;
 
       ScrollTrigger.create({
         trigger: sectionRef.current,
@@ -124,7 +124,7 @@ export function HeroSection() {
         },
       });
     },
-    { scope: sectionRef, dependencies: [reducedMotion] }
+    { scope: sectionRef }
   );
 
   return (
@@ -188,7 +188,6 @@ export function HeroSection() {
             <SceneCanvas
               webglSupported={webglSupported}
               tier={tier}
-              reducedMotion={reducedMotion}
               isLowEnd={isLowEnd}
               cameraPosition={[0, 0.15, 6.5]}
               fov={35}
@@ -197,7 +196,6 @@ export function HeroSection() {
             >
               <HeroScene
                 scrollProgressRef={scrollProgressRef}
-                reducedMotion={reducedMotion}
                 tier={tier}
               />
             </SceneCanvas>
