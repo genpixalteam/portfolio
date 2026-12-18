@@ -27,7 +27,7 @@ export const company = {
   ],
   location: "Remote-First Engineering Team",
   contact: {
-    email: "genpixalteam@gmail.com",
+    email: "genpixelteam@gmail.com",
     phone: "+91 8128464988 / +91 8866164138",
     phones: ["+91 8128464988", "+91 8866164138"],
     whatsappUrl: "",
