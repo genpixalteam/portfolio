@@ -85,3 +85,9 @@ body {
     linear-gradient(to bottom, rgba(244, 246, 244, 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
 }
+
+#nl-badge-frame,
+#nl-badge,
+.nl-badge {
+  display: none !important;
+}
