@@ -226,12 +226,12 @@ export default function ChatWidget() {
       ) : null}
 
       {/* Floating Launcher */}
-      <div className="fixed bottom-16 right-5 z-[60] flex flex-col items-end gap-3">
+      <div className="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
         {isOpen && (
           <section
             role="dialog"
             aria-label="GenPixel AI Assistant"
-            className="flex h-[540px] max-h-[calc(100vh-8rem)] w-[calc(100vw-2.5rem)] max-w-[400px] flex-col overflow-hidden rounded-sm border border-border bg-surface-elevated shadow-xl"
+            className="flex h-[min(540px,calc(100dvh-6.5rem))] w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden rounded-sm border border-border bg-surface-elevated shadow-xl"
           >
             {/* Header */}
             <header className="flex items-center justify-between border-b border-border-dark bg-surface-dark px-4 py-3 text-ink-on-dark">
@@ -380,7 +380,7 @@ export default function ChatWidget() {
                         placeholder="Your name"
                         value={leadName}
                         onChange={(e) => setLeadName(e.target.value)}
-                        className="w-full rounded border border-border bg-surface-elevated px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
+                        className="w-full rounded border border-border bg-surface-elevated px-2.5 py-1.5 text-base text-ink focus:border-accent focus:outline-none sm:text-xs"
                       />
                       <input
                         type="email"
@@ -388,12 +388,12 @@ export default function ChatWidget() {
                         placeholder="Work email"
                         value={leadEmail}
                         onChange={(e) => setLeadEmail(e.target.value)}
-                        className="w-full rounded border border-border bg-surface-elevated px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
+                        className="w-full rounded border border-border bg-surface-elevated px-2.5 py-1.5 text-base text-ink focus:border-accent focus:outline-none sm:text-xs"
                       />
                       <select
                         value={leadService}
                         onChange={(e) => setLeadService(e.target.value)}
-                        className="w-full rounded border border-border bg-surface-elevated px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
+                        className="w-full rounded border border-border bg-surface-elevated px-2.5 py-1.5 text-base text-ink focus:border-accent focus:outline-none sm:text-xs"
                       >
                         {services.map((s) => (
                           <option key={s.slug} value={s.title}>
@@ -407,7 +407,7 @@ export default function ChatWidget() {
                         placeholder="Brief project requirements (min 15 chars)..."
                         value={leadBrief}
                         onChange={(e) => setLeadBrief(e.target.value)}
-                        className="w-full rounded border border-border bg-surface-elevated px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
+                        className="w-full rounded border border-border bg-surface-elevated px-2.5 py-1.5 text-base text-ink focus:border-accent focus:outline-none sm:text-xs"
                       />
                       {leadError && <p className="text-[11px] text-error">{leadError}</p>}
                       <button
@@ -466,7 +466,7 @@ export default function ChatWidget() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about our services or projects..."
                   disabled={isBusy}
-                  className="flex-1 rounded-md border border-border bg-surface px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none disabled:opacity-60"
+                  className="flex-1 rounded-md border border-border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none disabled:opacity-60 sm:text-xs"
                 />
                 <button
                   type="submit"

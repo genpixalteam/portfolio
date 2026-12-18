@@ -22,7 +22,7 @@ function HeroFallback() {
   return (
     <div
       aria-label="Layered web and mobile software interface preview"
-      className="relative flex h-full w-full items-center justify-center p-2 sm:p-4"
+      className="relative flex w-full items-center justify-center py-2 sm:p-4 sm:pb-8"
     >
       <div className="relative w-full max-w-lg">
         {/* Desktop Browser Mockup */}
@@ -62,7 +62,7 @@ function HeroFallback() {
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-2">
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
             {[
               { code: "01", title: "Web Apps", metric: "14.8k active" },
               { code: "02", title: "API Gateway", metric: "2.4M req/d" },
@@ -181,7 +181,13 @@ export function HeroSection() {
         </div>
 
         {/* Interactive 3D Composition Column (Desktop & Tablet) / Architectural Preview (Mobile) */}
-        <div className="relative h-[300px] w-full sm:h-[420px] lg:col-span-6 lg:h-[460px] xl:h-[560px]">
+        <div
+          className={`relative w-full lg:col-span-6 ${
+            !ready || tier === "mobile"
+              ? "h-auto"
+              : "h-[420px] lg:h-[460px] xl:h-[560px]"
+          }`}
+        >
           {!ready || tier === "mobile" ? (
             <HeroFallback />
           ) : (

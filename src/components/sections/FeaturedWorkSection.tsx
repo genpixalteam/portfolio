@@ -42,7 +42,7 @@ export function FeaturedWorkSection({
   return (
     <section
       id="work"
-      className="border-b border-border bg-surface-muted/45 py-20 lg:py-28"
+      className="border-b border-border bg-surface-muted/45 py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-border pb-10 md:flex-row md:items-end">
@@ -90,7 +90,7 @@ export function FeaturedWorkSection({
           </div>
         )}
 
-        <div className="mt-12 space-y-16">
+        <div className="mt-10 space-y-10 sm:mt-12 sm:space-y-16">
           {visibleProjects.map((project, index) => {
             const isEven = index % 2 === 0;
             return (
@@ -105,13 +105,13 @@ export function FeaturedWorkSection({
                   } lg:col-span-7`}
                 >
                   <div className="group relative overflow-hidden border border-border bg-surface p-3 sm:p-8">
-                    <div className="flex items-center justify-between border-b border-border pb-3">
-                      <div className="flex items-center gap-1.5">
+                    <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+                      <div className="flex shrink-0 items-center gap-1.5">
                         <span className="h-2.5 w-2.5 rounded-full bg-accent" />
                         <span className="h-2.5 w-2.5 rounded-full bg-border" />
                         <span className="h-2.5 w-2.5 rounded-full bg-border" />
                       </div>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                      <span className="truncate font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                         {project.category}
                       </span>
                     </div>
@@ -223,7 +223,7 @@ export function FeaturedWorkSection({
                     </div>
                   </dl>
 
-                  <div className="mt-8 flex items-center gap-4">
+                  <div className="mt-8 flex flex-wrap items-center gap-4">
                     <Link
                       href={`/work/${project.slug}`}
                       className="inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-2.5 text-sm font-medium text-surface transition-colors hover:bg-accent hover:text-white"

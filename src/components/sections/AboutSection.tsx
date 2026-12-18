@@ -9,7 +9,7 @@ export function AboutSection({ headingAs = "h2" }: AboutSectionProps = {}) {
   return (
     <section
       id="about"
-      className="border-b border-border bg-surface-muted/45 py-20 lg:py-28"
+      className="border-b border-border bg-surface-muted/45 py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-6">
@@ -23,7 +23,7 @@ export function AboutSection({ headingAs = "h2" }: AboutSectionProps = {}) {
             {company.aboutSummary}
           </p>
 
-          <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-border pt-6">
+          <dl className="mt-10 grid grid-cols-1 gap-5 border-t border-border pt-6 sm:grid-cols-3 sm:gap-6">
             {company.studioMetrics.map((metric) => (
               <div key={metric.label}>
                 <dt className="font-mono text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
@@ -56,7 +56,7 @@ export function AboutSection({ headingAs = "h2" }: AboutSectionProps = {}) {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6 text-xs">
+          <div className="mt-8 grid grid-cols-1 gap-5 border-t border-border pt-6 text-xs sm:grid-cols-2 sm:gap-4">
             <div>
               <p className="font-mono uppercase tracking-wider text-ink-muted">
                 Collaboration

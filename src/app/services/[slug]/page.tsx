@@ -139,7 +139,7 @@ export default async function ServiceDetailPage({
 
       <section className="border-b border-border bg-surface py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="border border-border bg-surface-elevated p-8 lg:col-span-6">
+          <div className="border border-border bg-surface-elevated p-5 sm:p-8 lg:col-span-6">
             <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
               Included Capabilities
             </h2>
@@ -153,7 +153,7 @@ export default async function ServiceDetailPage({
             </ul>
           </div>
 
-          <div className="flex flex-col justify-between border border-border bg-surface-elevated p-8 lg:col-span-6">
+          <div className="flex flex-col justify-between border border-border bg-surface-elevated p-5 sm:p-8 lg:col-span-6">
             <div>
               <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
                 Business Outcome &amp; Deliverables

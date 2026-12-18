@@ -48,7 +48,7 @@ export function ProcessTimelineSection() {
     <section
       ref={sectionRef}
       id="process"
-      className="border-b border-border-dark bg-surface-dark py-20 text-ink-on-dark lg:py-28"
+      className="border-b border-border-dark bg-surface-dark py-14 text-ink-on-dark sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -97,16 +97,16 @@ export function ProcessTimelineSection() {
           </div>
 
           {/* Right Scroll-Driven Timeline */}
-          <div className="process-list relative pl-8 lg:col-span-7">
+          <div className="process-list relative pl-6 sm:pl-8 lg:col-span-7">
             {/* Background Rail & Animated Fill */}
             <div
               aria-hidden="true"
-              className="absolute bottom-2 left-2.5 top-2 w-px bg-border-dark"
+              className="absolute bottom-2 left-2 top-2 w-px bg-border-dark sm:left-2.5"
             />
             <div
               ref={railFillRef}
               aria-hidden="true"
-              className="absolute bottom-2 left-2.5 top-2 w-px origin-top bg-accent will-change-transform"
+              className="absolute bottom-2 left-2 top-2 w-px origin-top bg-accent will-change-transform sm:left-2.5"
               style={{ transform: "scaleY(0)" }}
             />
 
@@ -117,7 +117,7 @@ export function ProcessTimelineSection() {
                   <div
                     key={stage.number}
                     onMouseEnter={() => setActiveIndex(idx)}
-                    className={`relative border p-6 transition-colors ${
+                    className={`relative border p-4 transition-colors sm:p-6 ${
                       isActive
                         ? "border-accent/60 bg-surface-dark-elevated"
                         : "border-border-dark bg-surface-dark-elevated/40 hover:border-border-dark/80"

@@ -25,7 +25,7 @@ const industryIcons = {
 
 export function IndustriesSection() {
   return (
-    <section className="border-b border-border bg-surface-muted/40 py-20 lg:py-28">
+    <section className="border-b border-border bg-surface-muted/40 py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-border pb-10 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -42,13 +42,13 @@ export function IndustriesSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-x-8 divide-y divide-border md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-x-8 md:grid-cols-2 lg:grid-cols-3">
           {industries.map((industry) => {
             const Icon =
               industryIcons[industry.name as keyof typeof industryIcons] ??
               Briefcase;
             return (
-              <div key={industry.name} className="py-5">
+              <div key={industry.name} className="border-b border-border py-5">
                 <div className="flex items-center gap-2.5">
                   <Icon
                     className="h-4 w-4 shrink-0 text-accent"

@@ -188,7 +188,7 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="bg-surface-muted/35 py-20 lg:py-28"
+      className="bg-surface-muted/35 py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Info Column */}
@@ -267,7 +267,7 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
         </div>
 
         {/* Right Inquiry Form */}
-        <div className="border border-border bg-surface-elevated p-6 sm:p-10 lg:col-span-7">
+        <div className="border border-border bg-surface-elevated p-5 sm:p-10 lg:col-span-7">
           <form
             onSubmit={handleSubmit}
             onFocusCapture={handleFormStart}
@@ -309,7 +309,7 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
                   }
                   aria-invalid={Boolean(errors.fullName)}
                   aria-describedby={errors.fullName?.[0] ? "fullName-error" : undefined}
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-base text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 sm:text-sm"
                   placeholder="Alex Morgan"
                 />
                 {errors.fullName?.[0] && (
@@ -337,7 +337,7 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
                   }
                   aria-invalid={Boolean(errors.workEmail)}
                   aria-describedby={errors.workEmail?.[0] ? "workEmail-error" : undefined}
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-base text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 sm:text-sm"
                   placeholder="alex@company.com"
                 />
                 {errors.workEmail?.[0] && (
@@ -366,7 +366,7 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
                   }
                   aria-invalid={Boolean(errors.companyName)}
                   aria-describedby={errors.companyName?.[0] ? "companyName-error" : undefined}
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-base text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 sm:text-sm"
                   placeholder="Acme Operations Ltd."
                 />
                 {errors.companyName?.[0] && (
@@ -393,7 +393,7 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
                       serviceRequired: e.target.value,
                     }))
                   }
-                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                  className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-base text-ink focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 sm:text-sm"
                 >
                   {services.map((service) => (
                     <option key={service.slug} value={service.title}>
@@ -427,7 +427,7 @@ function ContactSectionInner({ headingAs = "h2" }: ContactSectionProps) {
                 aria-describedby={
                   errors.projectDescription?.[0] ? "projectDescription-error" : undefined
                 }
-                className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+                className="mt-2 w-full rounded-sm border border-border bg-surface px-3.5 py-2.5 text-base text-ink focus:border-accent focus:outline-none sm:text-sm"
                 placeholder="Briefly describe your goals, key users, and core features..."
               />
               {errors.projectDescription?.[0] && (

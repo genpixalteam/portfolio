@@ -107,7 +107,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="border-b border-border bg-surface-elevated px-4 pb-6 pt-3 transition-opacity duration-150 md:hidden"
+          className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-border bg-surface-elevated px-4 pb-6 pt-3 transition-opacity duration-150 md:hidden"
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {company.nav.map((item) => {

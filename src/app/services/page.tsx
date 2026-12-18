@@ -77,7 +77,7 @@ export default function ServicesPage() {
                 <li key={service.slug}>
                   <a
                     href={`#${service.slug}`}
-                    className="group flex items-center justify-between py-2.5 text-sm transition-colors hover:text-accent"
+                    className="group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-sm transition-colors hover:text-accent"
                   >
                     <span className="flex items-center gap-3">
                       <span className="font-mono text-xs text-accent">
